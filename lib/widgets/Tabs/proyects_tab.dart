@@ -4,6 +4,7 @@ import '../Custom/custom_full_screen_widget.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:curriculum_web/utils/helpers.dart' as helper;
 
+//TODO: esto hay que optimizarlo, no puede cargar todo de una IMPORTANTE
 class ProyectsTab extends StatefulWidget {
   const ProyectsTab({Key? key}) : super(key: key);
 
@@ -173,6 +174,59 @@ class _ProyectsTabState extends State<ProyectsTab> with AdaptiveTextSize {
   Widget _flutterContent() {
     return _section(_keys[0], 'assets/icons/flutter.png',
         AppLocalizations.of(context)!.flutterName, [
+      Entry(
+        title: AppLocalizations.of(context)!.flutterContent5Title,
+        description: AppLocalizations.of(context)!.flutterContent5Subtitle,
+        links: [
+          CustomHref(
+              uri: Uri(
+                scheme: 'https',
+                host: 'playinmertech.com',
+                path: '/'
+              ),
+              text: "Portal Inmertech"),
+        ],
+        tecnologies: AppLocalizations.of(context)!.flutterContent5Tecnologies,
+        images: [
+          CustomImages(
+              'assets/photos/flutter/inmertech/0_login.png',
+              AppLocalizations.of(context)!.flutterContent5Image1Title,
+              AppLocalizations.of(context)!.flutterContent5Image1Description),
+          CustomImages(
+              'assets/photos/flutter/inmertech/1_portal_page.png',
+              AppLocalizations.of(context)!.flutterContent5Image2Title,
+              AppLocalizations.of(context)!.flutterContent5Image2Description),
+          CustomImages(
+              'assets/photos/flutter/inmertech/2_game_detail.png',
+              AppLocalizations.of(context)!.flutterContent5Image3Title,
+              AppLocalizations.of(context)!.flutterContent5Image3Description),
+          CustomImages(
+              'assets/photos/flutter/inmertech/3_reporting_pdf.png',
+              AppLocalizations.of(context)!.flutterContent5Image4Title,
+              AppLocalizations.of(context)!.flutterContent5Image4Description),
+          CustomImages(
+              'assets/photos/flutter/inmertech/4_sim_preview.png',
+              AppLocalizations.of(context)!.flutterContent5Image5Title,
+              AppLocalizations.of(context)!.flutterContent5Image5Description),
+          CustomImages(
+              'assets/photos/flutter/inmertech/5_visual_novel_preview.png',
+              AppLocalizations.of(context)!.flutterContent5Image6Title,
+              AppLocalizations.of(context)!.flutterContent5Image6Description),
+          CustomImages(
+              'assets/photos/flutter/inmertech/6_decision_view.png',
+              AppLocalizations.of(context)!.flutterContent5Image7Title,
+              AppLocalizations.of(context)!.flutterContent5Image7Description),
+          CustomImages(
+              'assets/photos/flutter/inmertech/7_example_event.png',
+              AppLocalizations.of(context)!.flutterContent5Image8Title,
+              AppLocalizations.of(context)!.flutterContent5Image8Description),
+          CustomImages(
+              'assets/photos/flutter/inmertech/8_results_view.png',
+              AppLocalizations.of(context)!.flutterContent5Image9Title,
+              AppLocalizations.of(context)!.flutterContent5Image9Description),
+        ],
+        imageSize: landscape,
+      ),
       Entry(
         title: AppLocalizations.of(context)!.flutterContent4Title,
         description: AppLocalizations.of(context)!.flutterContent4Subtitle,

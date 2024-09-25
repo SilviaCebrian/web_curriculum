@@ -82,28 +82,33 @@ class _HomeTabState extends State<HomeTab> {
 
   Widget _me() {
     return Center(
-      child: Container(
-        // margin: const EdgeInsets.only(bottom: 60, top: 30),
-        width: 410,
-        height: 410,
-        decoration: BoxDecoration(
-          // shape: BoxShape.circle,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.3),
-              spreadRadius: 4,
-              blurRadius: 8,
-              offset: const Offset(0, 4),
-            ),
-          ],
-          borderRadius: BorderRadius.circular(53),
-          border: Border.all(
-            color: myTheme.primaryColor,
-            width: 4,
+        child: Container(
+      // margin: const EdgeInsets.only(bottom: 60, top: 30),
+      width: 410,
+      height: 410,
+      decoration: BoxDecoration(
+        // shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.3),
+            spreadRadius: 4,
+            blurRadius: 8,
+            offset: const Offset(0, 4),
           ),
+        ],
+        borderRadius: BorderRadius.circular(53),
+        border: Border.all(
+          color: myTheme.primaryColor,
+          width: 4,
         ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(52),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(52),
+        child: ColorFiltered(
+          colorFilter: ColorFilter.mode(
+            Colors.black.withOpacity(0.2), // Ajusta la opacidad aquí
+            BlendMode.darken,
+          ),
           child: Image.asset(
             'assets/photos/me_2.jpeg',
             width: 410,
@@ -112,12 +117,13 @@ class _HomeTabState extends State<HomeTab> {
           ),
         ),
       ),
-    );
+    ));
   }
 
   Widget _title(double _fontSize, double _padding) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 20.0, left: 20, right: 20, top: 40),
+      padding:
+          const EdgeInsets.only(bottom: 20.0, left: 20, right: 20, top: 40),
       child: Text(AppLocalizations.of(context)!.homeTabTitle,
           textAlign: TextAlign.center,
           style: TextStyle(

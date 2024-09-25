@@ -1,8 +1,12 @@
 import 'package:url_launcher/url_launcher.dart' as launcher;
+import 'package:url_launcher/url_launcher.dart';
 
 void launchURL(Uri uri) async {
   if (await launcher.canLaunchUrl(uri)) {
-    await launcher.launchUrl(uri);
+    await launcher.launchUrl(
+      uri,
+      mode: LaunchMode.externalApplication,
+    );
   } else {
     throw 'Could not launch $uri';
   }

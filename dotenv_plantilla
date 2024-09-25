@@ -1,0 +1,4 @@
+ EMAILJS_SERVICE_KEY = "service";
+ EMAILJS_TEMPLATE_KEY = "template";
+ EMAILJS_PUBLIC_KEY = "key pública";
+ EMAILJS_PRIVATE_KEY = "key privada";

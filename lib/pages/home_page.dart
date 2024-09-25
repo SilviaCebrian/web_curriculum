@@ -32,8 +32,8 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
           tab: CustomTab(
               title: AppLocalizations.of(context)!.home.toUpperCase(),
               position: 0),
-          content: const HomeTab()),
-          // content: const AboutMeTab()),
+          // content: const HomeTab()),
+          content: const ProyectsTab()),
       ContentView(
           tab: CustomTab(
               title: AppLocalizations.of(context)!.aboutMe.toUpperCase(),
