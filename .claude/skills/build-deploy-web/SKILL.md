@@ -1,33 +1,33 @@
 ---
 name: build-deploy-web
-description: Usar para compilar la web, preparar las claves de EmailJS (emailjs.json), publicarla (GitHub Pages) o verificar con analyze/tests.
+description: Use to build the web, set up EmailJS keys (emailjs.json), publish it (GitHub Pages) or verify with analyze/tests.
 ---
 
-# Build y verificación
+# Build and verification
 
-## Antes de nada: `emailjs.json`
-- El formulario de contacto (emailjs) lee sus claves con `String.fromEnvironment` y se pasan al compilar con `--dart-define-from-file=emailjs.json`.
-- Crear: `cp emailjs.example.json emailjs.json` y rellenar `EMAILJS_SERVICE_KEY`, `EMAILJS_TEMPLATE_KEY`, `EMAILJS_PUBLIC_KEY`. Está en `.gitignore`. No pegues los valores en chat, commits ni skills; no leas ni muestres `emailjs.json`.
-- **Nunca** pongas la clave privada de EmailJS: todo lo que va en el build web es público. Ya no se usa `flutter_dotenv` ni el asset `dotenv` (el fichero `dotenv` local antiguo está ignorado y no se empaqueta).
-- Sin el `--dart-define-from-file` la app compila y arranca, pero al enviar el formulario sale un SnackBar de error.
+## First: `emailjs.json`
+- The contact form (emailjs) reads its keys with `String.fromEnvironment`, passed at build with `--dart-define-from-file=emailjs.json`.
+- Create: `cp emailjs.example.json emailjs.json` and fill `EMAILJS_SERVICE_KEY`, `EMAILJS_TEMPLATE_KEY`, `EMAILJS_PUBLIC_KEY`. It is in `.gitignore`. Don't paste the values in chat, commits or skills; don't read or show `emailjs.json`.
+- **Never** put the EmailJS private key: everything in the web build is public. `flutter_dotenv` and the `dotenv` asset are no longer used (the old local `dotenv` file is ignored and not bundled).
+- Without `--dart-define-from-file` the app builds and starts, but submitting the form shows an error SnackBar.
 
-## Comandos
+## Commands
 ```
 flutter pub get
-flutter gen-l10n                      # si tocaste ARB
+flutter gen-l10n                      # if ARB touched
 flutter analyze
 flutter test -r failures-only 2>/dev/null
-flutter run -d chrome --dart-define-from-file=emailjs.json   # desarrollo
-flutter build web --dart-define-from-file=emailjs.json --base-href /curriculum/   # salida en build/web
+flutter run -d chrome --dart-define-from-file=emailjs.json   # development
+flutter build web --dart-define-from-file=emailjs.json --base-href /curriculum/   # output in build/web
 ```
-- `web/index.html` usa `$FLUTTER_BASE_HREF`: hay que pasar siempre `--base-href`. La web se sirve bajo `/curriculum/` (GitHub Pages: https://silviacebrian.github.io/curriculum/). Para otra ruta: `flutter build web --base-href /otra/` (con `/` si va en la raíz del dominio).
-- En Git Bash, prefija `MSYS_NO_PATHCONV=1` o convierte `/curriculum/` en una ruta de Windows y el build falla.
-- Tras compilar, comprobar que no se cuela nada privado: `grep -rl PRIVATE build/web` debe salir vacío.
+- `web/index.html` uses `$FLUTTER_BASE_HREF`: always pass `--base-href`. The web is served under `/curriculum/` (GitHub Pages: https://silviacebrian.github.io/curriculum/). For another path: `flutter build web --base-href /other/` (with `/` if at the domain root).
+- In Git Bash, prefix `MSYS_NO_PATHCONV=1` or `/curriculum/` becomes a Windows path and the build fails.
+- After building, check nothing private leaks: `grep -rl PRIVATE build/web` must be empty.
 
-## Publicar
-- Copiar el contenido de `build/web` al repo/rama de GitHub Pages del sitio `curriculum`. `build/` está ignorado en git.
+## Publish
+- Copy the contents of `build/web` to the GitHub Pages repo/branch of the `curriculum` site. `build/` is git-ignored.
 
-## Verificación y avisos
-- `test/widget_test.dart` es el test de plantilla del contador (no corresponde a la app) y fallará; no lo "arregles" sin que se pida, o sustitúyelo por un smoke test real.
-- `flutter analyze` es la comprobación principal; los cambios de UI se prueban con la skill `ui-review`. Test de humo: `flutter test -r failures-only 2>/dev/null`.
-- Actualizar paquetes o migrar l10n: ver `i18n-texts`; ejecuta analyze después.
+## Verification and warnings
+- `test/widget_test.dart` is the template counter test (doesn't belong to the app) and will fail; don't "fix" it unless asked, or replace it with a real smoke test.
+- `flutter analyze` is the main check; UI changes are tested with skill `ui-review`. Smoke test: `flutter test -r failures-only 2>/dev/null`.
+- Updating packages or migrating l10n: see `i18n-texts`; run analyze afterwards.

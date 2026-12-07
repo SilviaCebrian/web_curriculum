@@ -1,46 +1,46 @@
 ---
 name: flutter-ui
-description: Usar al tocar la interfaz de la web (colores, márgenes, alineado, fuentes, mover/crear widgets) sin romper el responsive.
+description: Use when touching the web UI (colors, margins, alignment, fonts, moving/creating widgets) without breaking responsiveness.
 ---
 
-# Interfaz del CV (Flutter web)
+# CV UI (Flutter web)
 
-## Estructura
-- `lib/main.dart`: MaterialApp con `myTheme`, delegates de l10n y `HomePage`.
-- `lib/pages/home_page.dart`: `Scaffold` con `SideLayout` (iconos linkedin/github a la izquierda) + `LayoutBuilder`.
-  **Breakpoint principal: `isDesktopWidth(constraints.maxWidth)` (`lib/utils/breakpoints.dart`, `kDesktopBreakpoint` = 1500) -> `DesktopView`, si no `MobileView`.** `?tab=N` en la URL abre la pestaña N.
-  Aquí se crean las 4 pestañas (`ContentView(tab: CustomTab, content: ...)`) y el `TabController`.
-- `lib/views/base_view.dart`: `BaseView` (abstracta), `ContentViewWidget` (título arriba, `TabBarView`, copyright), `EmailViewWidget`, `ContentView`.
-- `lib/views/desktop_view.dart` / `mobile_view.dart`: solo cambian la barra de pestañas (desktop: `CustomTabBar`; mobile: botón que abre `CustomDrawer` vía `scaffoldKey`).
-- `lib/widgets/tabs/`: `home_tab`, `about_me_tab`, `projects_tab`, `contact_tab`. Cada una decide su layout con `MediaQuery`/`LayoutBuilder`.
-- Proyectos: datos en `lib/data/projects.dart`, pintados por `lib/widgets/tabs/projects_tab_widgets/project_widgets.dart` (ver skill `add-project`).
+## Structure
+- `lib/main.dart`: MaterialApp with `myTheme`, l10n delegates and `HomePage`.
+- `lib/pages/home_page.dart`: `Scaffold` with `SideLayout` (linkedin/github icons on the left) + `LayoutBuilder`.
+  **Main breakpoint: `isDesktopWidth(constraints.maxWidth)` (`lib/utils/breakpoints.dart`, `kDesktopBreakpoint` = 1500) -> `DesktopView`, else `MobileView`.** `?tab=N` in the URL opens tab N.
+  The 4 tabs (`ContentView(tab: CustomTab, content: ...)`) and the `TabController` are created here.
+- `lib/views/base_view.dart`: `BaseView` (abstract), `ContentViewWidget` (title on top, `TabBarView`, copyright), `EmailViewWidget`, `ContentView`.
+- `lib/views/desktop_view.dart` / `mobile_view.dart`: only differ in the tab bar (desktop: `CustomTabBar`; mobile: button opening `CustomDrawer` via `scaffoldKey`).
+- `lib/widgets/tabs/`: `home_tab`, `about_me_tab`, `projects_tab`, `contact_tab`. Each decides its layout with `MediaQuery`/`LayoutBuilder`.
+- Projects: data in `lib/data/projects.dart`, rendered by `lib/widgets/tabs/projects_tab_widgets/project_widgets.dart` (see skill `add-project`).
 - `lib/widgets/header/`: `custom_tab`, `custom_tab_bar`, `custom_drawer`.
-- `lib/widgets/custom/`: `animated_list`, `close_button_animated`, `custom_full_screen_widget` (imagen a pantalla completa).
-- `lib/utils/helpers.dart`: `launchURL(Uri)`, `mailTo`, `linkedin`, `github`, `telegram`, `twitter`. Los enlaces externos se añaden aquí.
+- `lib/widgets/custom/`: `animated_list`, `close_button_animated`, `custom_full_screen_widget` (fullscreen image).
+- `lib/utils/helpers.dart`: `launchURL(Uri)`, `mailTo`, `linkedin`, `github`, `telegram`, `twitter`. Add external links here.
 
 ## Breakpoints
-- Desktop = ancho >= `kDesktopBreakpoint` (1500). Usa siempre `isDesktop(context)` / `isDesktopWidth(w)` de `lib/utils/breakpoints.dart`, nunca el número a mano.
-- `500` px en `about_me_tab` para una subsección concreta.
-- Patrón: `final bool isScreenWide = isDesktop(context);` y valores condicionales (`isScreenWide ? a : b`).
+- Desktop = width >= `kDesktopBreakpoint` (1500). Always use `isDesktop(context)` / `isDesktopWidth(w)` from `lib/utils/breakpoints.dart`, never the number by hand.
+- `500` px in `about_me_tab` for one specific subsection.
+- Pattern: `final bool isScreenWide = isDesktop(context);` and conditional values (`isScreenWide ? a : b`).
 
-## Tema y fuentes
-- `lib/theme/my_theme.dart`: `ThemeData.dark()`, `primaryColor = 0xFF9E62B9` (morado), fondo del `colorScheme`, snackbar `0xFF161616`.
-  Usa `Theme.of(context).primaryColor` (y `.withAlpha(50)` para fondos suaves); no copies el hex.
-- Fuentes declaradas en `pubspec.yaml` (`assets/fonts/`), se usan por `fontFamily: '...'` literal:
-  - **Dangrek**: título/nombre, `EmailViewWidget`, títulos de contacto y de sección (grandes).
-  - **Boogaloo**: pestañas (`CustomTab`), drawer, el punto morado del título, subtítulos de home/about.
-  - **Questrial**: texto de cuerpo, párrafos, copyright.
-- Texto principal `Colors.white`; secundario `Colors.grey`.
+## Theme and fonts
+- `lib/theme/my_theme.dart`: `ThemeData.dark()`, `primaryColor = 0xFF9E62B9` (purple), `colorScheme` background, snackbar `0xFF161616`.
+  Use `Theme.of(context).primaryColor` (and `.withAlpha(50)` for soft backgrounds); don't copy the hex.
+- Fonts declared in `pubspec.yaml` (`assets/fonts/`), used via literal `fontFamily: '...'`:
+  - **Dangrek**: title/name, `EmailViewWidget`, contact and section titles (large).
+  - **Boogaloo**: tabs (`CustomTab`), drawer, the purple dot in the title, home/about subtitles.
+  - **Questrial**: body text, paragraphs, copyright.
+- Primary text `Colors.white`; secondary `Colors.grey`.
 
-## Convenciones
-- Carpetas y ficheros en minúscula con snake_case (`widgets/tabs`, `widgets/custom`). Imports `package:curriculum_web/...`.
-- Clases privadas de apoyo con `_` en el mismo fichero (p. ej. `_ButtonLeftPanel`).
-- Los textos visibles salen de `AppLocalizations` (skill `i18n-texts`); usa el import de AppLocalizations que ya haya en `main.dart`.
-- Nota: la clase de proyectos se llama `ProyectsTab` (con "y"), no la renombres sin pedirlo.
+## Conventions
+- Lowercase snake_case folders and files (`widgets/tabs`, `widgets/custom`). Imports `package:curriculum_web/...`.
+- Private helper classes with `_` in the same file (e.g. `_ButtonLeftPanel`).
+- Visible texts come from `AppLocalizations` (skill `i18n-texts`); use the AppLocalizations import already in `main.dart`.
+- Note: the projects class is named `ProyectsTab` (with "y"); don't rename it unless asked.
 
-## Retoques sin romper responsive
-1. Localiza el widget con grep del texto o de la clase; lee el fichero entero antes de editar.
-2. Cambia solo el valor (color, `EdgeInsets`, `alignment`); no pases tamaños fijos en px si había `MediaQuery`/proporciones.
-3. Si el valor es distinto en desktop y móvil, edita ambas ramas de `isScreenWide`.
-4. Colores: prefiere el del tema. Márgenes: respeta los existentes (`Padding(right: 50)` en proyectos).
-5. Verifica con `flutter analyze` y, si puedes, pasa la skill `ui-review` (capturas en 4 anchos).
+## Tweaks without breaking responsiveness
+1. Locate the widget by grepping the text or class; read the whole file before editing.
+2. Change only the value (color, `EdgeInsets`, `alignment`); don't pass fixed px sizes if there was `MediaQuery`/proportions.
+3. If the value differs between desktop and mobile, edit both `isScreenWide` branches.
+4. Colors: prefer the theme's. Margins: respect existing ones (`Padding(right: 50)` in projects).
+5. Verify with `flutter analyze` and, if possible, run skill `ui-review` (screenshots at 4 widths).

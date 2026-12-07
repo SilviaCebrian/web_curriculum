@@ -1,40 +1,39 @@
 ---
 name: ui-review
-description: Usar para revisar visualmente la web (cómo se ve, qué se ha roto, responsive, contraste, textos cortados) tras cambios de interfaz o antes de publicar. Saca capturas en varios anchos y pestañas y las inspecciona.
+description: Use to visually review the web (how it looks, what broke, responsive, contrast, cut-off texts) after UI changes or before publishing. Takes screenshots at several widths and tabs and inspects them.
 ---
 
-# Revisión visual de la web
+# Visual review of the web
 
-Para una revisión completa sin gastar contexto, lanza el agente `ui-reviewer`
-(`.claude/agents/ui-reviewer.md`); esta skill es el procedimiento que sigue.
+For a full review without spending context, launch the `ui-reviewer` agent
+(`.claude/agents/ui-reviewer.md`); this skill is the procedure it follows.
 
-## 1. Compilar y capturar
+## 1. Build and capture
 ```bash
-flutter build web --dart-define-from-file=emailjs.json --base-href /
+MSYS_NO_PATHCONV=1 flutter build web --dart-define-from-file=emailjs.json --base-href /
 bash tool/ui_screenshots.sh build/ui_review es
-bash tool/ui_screenshots.sh build/ui_review en   # si se tocaron textos
+bash tool/ui_screenshots.sh build/ui_review en   # if texts were touched
 ```
-- `--base-href /` solo para revisar en local; para publicar se usa `/curriculum/` (skill `build-deploy-web`).
-- Anchos: 390 (móvil), 768 (tablet), 1366 (portátil), 1920 (escritorio). Breakpoint
-  móvil/escritorio en `lib/utils/breakpoints.dart` (`kDesktopBreakpoint`).
-- `?tab=N` abre la pestaña N (0 Inicio, 1 Sobre mí, 2 Proyectos, 3 Contacto).
-- Las capturas solo ven la parte de arriba de cada pestaña. Para el resto (scroll,
-  menú móvil, imagen a pantalla completa, formulario) usar `flutter run -d chrome
-  --dart-define-from-file=emailjs.json` y probar a mano, o el navegador si hay
-  herramienta disponible.
+- `--base-href /` only for local review; to publish use `/curriculum/` (skill `build-deploy-web`).
+- Widths: 390 (mobile), 768 (tablet), 1366 (laptop), 1920 (desktop). Mobile/desktop
+  breakpoint in `lib/utils/breakpoints.dart` (`kDesktopBreakpoint`).
+- `?tab=N` opens tab N (0 Home, 1 About me, 2 Projects, 3 Contact).
+- Screenshots only show the top of each tab. For the rest (scroll, mobile menu,
+  fullscreen image, form) use `flutter run -d chrome
+  --dart-define-from-file=emailjs.json` and test by hand, or the browser if a tool is available.
 
-## 2. Qué mirar en cada captura (Read de la imagen)
-- **Roturas**: pantalla gris/roja (excepción), bandas amarillas/negras de overflow,
-  pantalla en blanco (fallo de carga: mirar consola).
-- **Responsive**: nada cortado ni desbordando en 390; en 1366 se ve la vista que
-  toca según el breakpoint; márgenes coherentes entre pestañas.
-- **Texto**: no truncado, tamaño legible (≥12 px aprox.), sin claves l10n en crudo,
-  en `en` no queda español (salvo nombres propios).
-- **Contraste**: texto morado (#9E62B9) pequeño sobre fondo oscuro es el punto débil.
-- **Imágenes**: cargan (no huecos), proporción correcta, no pixeladas.
-- **Coherencia**: fuentes del tema (skill `flutter-ui`), alineación de títulos, iconos.
+## 2. What to check in each screenshot (Read the image)
+- **Breakage**: gray/red screen (exception), yellow/black overflow bands,
+  blank screen (load failure: check console).
+- **Responsive**: nothing cut off or overflowing at 390; at 1366 the view matching
+  the breakpoint shows; consistent margins across tabs.
+- **Text**: not truncated, legible size (~12 px or more), no raw l10n keys,
+  in `en` no Spanish left (except proper names).
+- **Contrast**: small purple text (#9E62B9) on dark background is the weak point.
+- **Images**: load (no gaps), correct proportion, not pixelated.
+- **Consistency**: theme fonts (skill `flutter-ui`), title alignment, icons.
 
-## 3. Informe
-Lista corta priorizada: `[Alta|Media|Baja] ancho/pestaña — problema — fichero probable`.
-Adjunta rutas absolutas de las capturas relevantes. No arreglar dentro de la
-revisión salvo que se pida; los retoques se hacen después con la skill `flutter-ui`.
+## 3. Report
+Short prioritized list: `[High|Medium|Low] width/tab — problem — likely file`.
+Attach absolute paths of relevant screenshots. Don't fix during the
+review unless asked; tweaks are done afterwards with skill `flutter-ui`.
