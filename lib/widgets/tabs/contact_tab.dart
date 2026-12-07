@@ -4,11 +4,13 @@ import 'package:curriculum_web/l10n/app_localizations.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:emailjs/emailjs.dart' as emailjs;
 import 'package:curriculum_web/utils/helpers.dart' as helper;
-import 'package:curriculum_web/utils/breakpoints.dart';
 
 //https://dashboard.emailjs.com/admin/templates/em0l598
 // Para mandar los _emailForm se utiliza el servicio de emailjs con 200 emails gratis al mes.
 // el template json lo tenemos que poner a la par con la web por ejemplo user_name alli seria {{user_name}} y así
+
+/// Ancho a partir del cual info y formulario van en dos columnas.
+const double _twoColumnsMinWidth = 860;
 
 class ContactTab extends StatefulWidget {
   const ContactTab({super.key});
@@ -18,7 +20,6 @@ class ContactTab extends StatefulWidget {
 }
 
 class _ContactTabState extends State<ContactTab> {
-  final GlobalKey _key = GlobalKey();
   final ScrollController _scrollController = ScrollController();
 
   @override
@@ -29,22 +30,48 @@ class _ContactTabState extends State<ContactTab> {
 
   @override
   Widget build(BuildContext context) {
-    final Size size = MediaQuery.sizeOf(context);
-    final bool isScreenWide = isDesktopWidth(size.width);
     return LayoutBuilder(
-      builder: (p0, p1) {
+      builder: (context, constraints) {
+        final bool twoColumns = constraints.maxWidth >= _twoColumnsMinWidth;
         return SingleChildScrollView(
           controller: _scrollController,
-          child: Container(
-            key: _key,
-            margin: EdgeInsets.only(top: isScreenWide ? 150 : 50),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: size.width * 0.05),
-              child: Flex(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                direction: isScreenWide ? Axis.horizontal : Axis.vertical,
-                children: const [_AboutContentLeft(), _AboutContentRight()],
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1040),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(24, twoColumns ? 100 : 40, 24, 40),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppLocalizations.of(context)!.contactText,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontFamily: 'Dangrek',
+                        fontSize: 40,
+                      ),
+                    ),
+                    const SizedBox(height: 32),
+                    if (twoColumns)
+                      const Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(flex: 4, child: _ContactInfo()),
+                          SizedBox(width: 56),
+                          Expanded(flex: 6, child: _ContactForm()),
+                        ],
+                      )
+                    else
+                      const Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _ContactInfo(),
+                          SizedBox(height: 40),
+                          _ContactForm(),
+                        ],
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -54,131 +81,110 @@ class _ContactTabState extends State<ContactTab> {
   }
 }
 
-class _ContentBase extends StatelessWidget {
-  final Widget _child;
-  const _ContentBase(this._child);
+/// Texto de introducción y botones a Telegram, X y email.
+class _ContactInfo extends StatelessWidget {
+  const _ContactInfo();
 
   @override
   Widget build(BuildContext context) {
-    final bool isScreenWide = isDesktop(context);
-    return Container(
-      padding: EdgeInsets.only(
-        left: isScreenWide ? 50 : 0,
-        right: isScreenWide ? 50 : 0,
-        top: isScreenWide ? 0 : 50,
-      ),
-      width: MediaQuery.sizeOf(context).width / (isScreenWide ? 3 : 1),
-      child: _child,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          AppLocalizations.of(context)!.contactText2,
+          style: const TextStyle(
+            color: Colors.grey,
+            fontFamily: 'Questrial',
+            fontSize: 18,
+            height: 1.5,
+          ),
+        ),
+        const SizedBox(height: 28),
+        Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          children: [
+            _ContactChip(
+              text: 'Telegram',
+              icon: FontAwesomeIcons.telegram,
+              onTap: helper.telegram,
+            ),
+            _ContactChip(
+              text: 'X',
+              icon: FontAwesomeIcons.xTwitter,
+              onTap: helper.twitter,
+            ),
+            _ContactChip(
+              text: 'E-mail',
+              icon: Icons.email_outlined,
+              onTap: helper.mailTo,
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
 
-class _AboutContentLeft extends StatelessWidget {
-  const _AboutContentLeft();
-
-  @override
-  Widget build(BuildContext context) {
-    final bool isScreenWide = isDesktop(context);
-    return _ContentBase(
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          Text(
-            AppLocalizations.of(context)!.contactText,
-            style: const TextStyle(
-              color: Colors.white,
-              fontFamily: 'Dangrek',
-              fontSize: 32,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 25.0),
-            child: Text(
-              AppLocalizations.of(context)!.contactText2,
-              style: const TextStyle(
-                color: Colors.grey,
-                fontFamily: 'Questrial',
-                fontSize: 20,
-              ),
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.only(
-              left: 8.0,
-              top: 10,
-              bottom: isScreenWide ? 50 : 0,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 28,
-              children: [
-                _ContactType(
-                  text: 'Telegram',
-                  icon: FontAwesomeIcons.telegram,
-                  actionClick: () => helper.telegram(),
-                ),
-                _ContactType(
-                  text: 'X',
-                  icon: FontAwesomeIcons.xTwitter,
-                  actionClick: () => helper.twitter(),
-                ),
-                _ContactType(
-                  text: 'E-mail',
-                  icon: Icons.email,
-                  actionClick: () => helper.mailTo(),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ContactType extends StatelessWidget {
+/// Enlace de contacto en forma de píldora con borde.
+class _ContactChip extends StatelessWidget {
   final String text;
   final IconData icon;
-  final void Function() actionClick;
-  const _ContactType({
+  final VoidCallback onTap;
+  const _ContactChip({
     required this.text,
     required this.icon,
-    required this.actionClick,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () => actionClick(),
-      child: Row(
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(right: 15.0),
-            child: Icon(icon, size: 35, color: Colors.white),
-          ),
-          Text(
-            text,
-            style: TextStyle(
-              color: Theme.of(context).linkColor,
-              fontFamily: 'Questrial',
-              fontSize: 18,
+    final theme = Theme.of(context);
+    final shape = StadiumBorder(
+      side: BorderSide(color: theme.primaryColor.withAlpha(140)),
+    );
+    return Semantics(
+      link: true,
+      child: Material(
+        color: theme.primaryColor.withAlpha(25),
+        shape: shape,
+        child: InkWell(
+          customBorder: shape,
+          hoverColor: theme.primaryColor.withAlpha(50),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 20, color: Colors.white),
+                const SizedBox(width: 10),
+                Text(
+                  text,
+                  style: TextStyle(
+                    color: theme.linkColor,
+                    fontFamily: 'Questrial',
+                    fontSize: 16,
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
 }
 
-class _AboutContentRight extends StatefulWidget {
-  const _AboutContentRight();
+/// Formulario de contacto (EmailJS) dentro de una tarjeta.
+class _ContactForm extends StatefulWidget {
+  const _ContactForm();
 
   @override
-  State<_AboutContentRight> createState() => _AboutContentRightState();
+  State<_ContactForm> createState() => _ContactFormState();
 }
 
-class _AboutContentRightState extends State<_AboutContentRight> {
+class _ContactFormState extends State<_ContactForm> {
   // Claves públicas de EmailJS: se pasan con --dart-define-from-file=emailjs.json
   static const String _serviceId = String.fromEnvironment(
     'EMAILJS_SERVICE_KEY',
@@ -256,83 +262,60 @@ class _AboutContentRightState extends State<_AboutContentRight> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return _ContentBase(
-      Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l10n.contactAlternativeText,
-            textAlign: TextAlign.start,
-            style: const TextStyle(
-              color: Colors.white,
-              fontFamily: 'Dangrek',
-              fontSize: 32,
+    final Color primary = Theme.of(context).primaryColor;
+    return Container(
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+        color: primary.withAlpha(20),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: primary.withAlpha(70)),
+      ),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l10n.contactAlternativeText,
+              style: const TextStyle(
+                color: Colors.white,
+                fontFamily: 'Dangrek',
+                fontSize: 24,
+              ),
             ),
-          ),
-          Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Stack(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 100.0),
-                      child: _TextFieldCustom(
-                        hint: l10n.askName,
-                        label: l10n.nameText + l10n.symbolText,
-                        icon: Icons.person,
-                        controller: _nameController,
-                        maxLength: 100,
-                        enabled: !_sending,
-                      ),
-                    ),
-                    Positioned(
-                      right: 1,
-                      top: 1,
-                      child: Container(
-                        alignment: Alignment.topRight,
-                        child: Icon(
-                          FontAwesomeIcons.arrowTurnDown,
-                          size: 35,
-                          color: Theme.of(context).primaryColor,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                _TextFieldCustom(
-                  hint: l10n.askEmail,
-                  label: l10n.emailText + l10n.symbolText,
-                  icon: Icons.mail,
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  maxLength: 254,
-                  enabled: !_sending,
-                  extraValidator: (value) => _emailRegExp.hasMatch(value)
-                      ? null
-                      : l10n.contactInvalidEmail,
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    _TextFieldCustom(
-                      hint: l10n.messageText,
-                      label: l10n.messageText + l10n.symbolText,
-                      icon: Icons.text_fields,
-                      controller: _msgController,
-                      multiline: true,
-                      maxLength: 2000,
-                      enabled: !_sending,
-                    ),
-                    _ButtonForm(sending: _sending, onPressed: _send),
-                  ],
-                ),
-              ],
+            const SizedBox(height: 24),
+            _TextFieldCustom(
+              hint: l10n.askName,
+              label: l10n.nameText + l10n.symbolText,
+              icon: Icons.person_outline,
+              controller: _nameController,
+              maxLength: 100,
+              enabled: !_sending,
             ),
-          ),
-        ],
+            _TextFieldCustom(
+              hint: l10n.askEmail,
+              label: l10n.emailText + l10n.symbolText,
+              icon: Icons.mail_outline,
+              controller: _emailController,
+              keyboardType: TextInputType.emailAddress,
+              maxLength: 254,
+              enabled: !_sending,
+              extraValidator: (value) => _emailRegExp.hasMatch(value)
+                  ? null
+                  : l10n.contactInvalidEmail,
+            ),
+            _TextFieldCustom(
+              hint: l10n.messageText,
+              label: l10n.messageText + l10n.symbolText,
+              icon: Icons.notes,
+              controller: _msgController,
+              multiline: true,
+              maxLength: 2000,
+              enabled: !_sending,
+            ),
+            _ButtonForm(sending: _sending, onPressed: _send),
+          ],
+        ),
       ),
     );
   }
@@ -346,27 +329,25 @@ class _ButtonForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16.0),
+      padding: const EdgeInsets.only(top: 8),
       child: ElevatedButton(
-        style: ButtonStyle(
-          backgroundColor: WidgetStatePropertyAll(
-            Theme.of(context).primaryColor,
+        style: ElevatedButton.styleFrom(
+          minimumSize: const Size.fromHeight(50),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
           ),
         ),
         onPressed: sending ? null : onPressed,
-        child: Padding(
-          padding: const EdgeInsets.all(10.0),
-          child: sending
-              ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: Colors.white,
-                  ),
-                )
-              : Text(AppLocalizations.of(context)!.contactAction),
-        ),
+        child: sending
+            ? const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: Colors.white,
+                ),
+              )
+            : Text(AppLocalizations.of(context)!.contactAction),
       ),
     );
   }
@@ -402,12 +383,24 @@ class _TextFieldCustom extends StatelessWidget {
   Widget build(BuildContext context) {
     final primaryColor = Theme.of(context).primaryColor;
     return Container(
-      padding: const EdgeInsets.only(bottom: 35.0),
-      constraints: const BoxConstraints(maxWidth: 600),
+      padding: const EdgeInsets.only(bottom: 18.0),
       child: TextFormField(
         controller: controller,
         enabled: enabled,
         maxLength: maxLength,
+        // El contador solo aparece cerca del límite.
+        buildCounter:
+            (
+              context, {
+              required currentLength,
+              required isFocused,
+              maxLength,
+            }) => maxLength != null && currentLength > maxLength * 0.8
+            ? Text(
+                '$currentLength/$maxLength',
+                style: const TextStyle(color: Colors.grey),
+              )
+            : null,
         textAlignVertical: TextAlignVertical.center,
         keyboardType:
             keyboardType ??
@@ -416,16 +409,20 @@ class _TextFieldCustom extends StatelessWidget {
         minLines: _multiline ? 5 : 1,
         decoration: InputDecoration(
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10.0),
-            borderSide: const BorderSide(width: 1, color: Colors.white),
+            borderRadius: BorderRadius.circular(12.0),
+            borderSide: BorderSide(width: 1, color: primaryColor.withAlpha(90)),
           ),
           focusedBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Colors.white, width: 2.0),
-            borderRadius: BorderRadius.circular(10.0),
+            borderSide: BorderSide(color: primaryColor, width: 2.0),
+            borderRadius: BorderRadius.circular(12.0),
           ),
           errorBorder: OutlineInputBorder(
             borderSide: const BorderSide(color: Colors.red, width: 1.0),
-            borderRadius: BorderRadius.circular(10.0),
+            borderRadius: BorderRadius.circular(12.0),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Colors.red, width: 2.0),
+            borderRadius: BorderRadius.circular(12.0),
           ),
           prefixIcon: _multiline
               ? Padding(
@@ -434,19 +431,18 @@ class _TextFieldCustom extends StatelessWidget {
                     alignment: Alignment.topCenter,
                     widthFactor: 1.0,
                     heightFactor: 5.0,
-                    child: Icon(_icon, color: Colors.white),
+                    child: Icon(_icon, color: Colors.white70),
                   ),
                 )
-              : Icon(_icon, color: Colors.white),
+              : Icon(_icon, color: Colors.white70),
           hoverColor: primaryColor.withAlpha(50),
           hintText: _text1,
-          hintStyle: _whiteTextStyle,
+          hintStyle: const TextStyle(color: Colors.white38),
           labelText: _text2,
-          labelStyle: _whiteTextStyle,
+          labelStyle: const TextStyle(color: Colors.white70),
           alignLabelWithHint: true,
           filled: true,
-          fillColor: primaryColor.withAlpha(35),
-          counterStyle: const TextStyle(color: Colors.grey),
+          fillColor: Colors.black.withAlpha(60),
         ),
         style: _whiteTextStyle,
         validator: (value) {
