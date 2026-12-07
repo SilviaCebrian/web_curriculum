@@ -25,7 +25,8 @@ flutter build web --dart-define-from-file=emailjs.json --base-href /curriculum/ 
 - After building, check nothing private leaks: `grep -rl PRIVATE build/web` must be empty.
 
 ## Publish
-- Copy the contents of `build/web` to the GitHub Pages repo/branch of the `curriculum` site. `build/` is git-ignored.
+- The site is served from a different repo than the code: `SilviaCebrian/SilviaCebrian.github.io` (branch `main`), folder `curriculum/`. Not cloned locally: shallow-clone it to the scratchpad, replace `curriculum/` entirely with `build/web` (`git rm -r curriculum` first, so stale assets go), commit and push. `build/` is git-ignored.
+- Pages updates in ~1-2 min; the service worker may need Ctrl+F5.
 
 ## Verification and warnings
 - `test/widget_test.dart` is the template counter test (doesn't belong to the app) and will fail; don't "fix" it unless asked, or replace it with a real smoke test.

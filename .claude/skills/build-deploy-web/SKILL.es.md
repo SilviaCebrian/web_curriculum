@@ -22,7 +22,8 @@ flutter build web --dart-define-from-file=emailjs.json --base-href /curriculum/ 
 - Tras compilar, comprobar que no se cuela nada privado: `grep -rl PRIVATE build/web` debe salir vacío.
 
 ## Publicar
-- Copiar el contenido de `build/web` al repo/rama de GitHub Pages del sitio `curriculum`. `build/` está ignorado en git.
+- La web se sirve desde otro repo distinto al del código: `SilviaCebrian/SilviaCebrian.github.io` (rama `main`), carpeta `curriculum/`. No está clonado en local: clonarlo (shallow) en el scratchpad, sustituir `curriculum/` entero por `build/web` (antes `git rm -r curriculum`, para que no queden assets viejos), commit y push. `build/` está ignorado en git.
+- Pages tarda ~1-2 min; puede hacer falta Ctrl+F5 por el service worker.
 
 ## Verificación y avisos
 - `test/widget_test.dart` es el test de plantilla del contador (no corresponde a la app) y fallará; no lo "arregles" sin que se pida, o sustitúyelo por un smoke test real.
