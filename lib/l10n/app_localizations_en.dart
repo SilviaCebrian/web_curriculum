@@ -476,15 +476,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Typical options of a profile, in this section the user can deactivate notifications, delete the account, log out, send a ticket...';
 
   @override
-  String get flutterContent5Title => '· Inmertech Portal 2023 - Current';
+  String get flutterContent5Title => '· Inmertech Platform 2023 - Current';
 
   @override
   String get flutterContent5Subtitle =>
-      'Web platform containing the Inmertech company portal. It manages users, licenses, and games played on the platform. It also allows playing various games, also developed on the same platform.';
+      'Web platform of serious games for corporate training, where I have been the lead developer since 2023 (over 1,500 commits). It brings together the management portal and the games, which are defined in JSON so new ones can be created without touching code.\n\n· Portal: role-based users (admin, partner, facilitator, manager), licences with transaction history, game and demo creation, support, and PDF and Excel reports.\n· Visual-novel simulators (equality, leadership, negotiation, difficult conversations, conflict management, agile, biases...) with characters, videos, audio, events (emails, WhatsApp, news) and competency-based results.\n· AI module: games with conversational characters and phase-based assessment using OpenAI, served through a Cloudflare Worker so no keys are exposed.\n· CEO Challenge: five-year business management simulator with competitors, finances and sales by segment; an engine checked against the business Excel model, with the game shown as an animated city.\n· Moodle integration (SCORM/LTI), Cloud Functions for game progress, Firestore security rules, Sentry and automated tests.';
 
   @override
   String get flutterContent5Tecnologies =>
-      'Firebase Auth, Storage & Hosting, and libraries such as fl_chart, pdf, and some custom ones.';
+      'Firebase (Auth, Firestore, Storage, Hosting, Cloud Functions), GetX and Riverpod, OpenAI, Cloudflare Workers, SCORM/LTI, Sentry, Syncfusion and fl_chart, pdf, Excel.';
 
   @override
   String get flutterContent5Image1Title => 'Login System:';

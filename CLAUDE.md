@@ -20,6 +20,7 @@ CV personal de Silvia (Flutter web, dark, es/en). Se publica en https://silviace
 - Carpetas en minúscula; textos siempre por AppLocalizations; tema vía `Theme.of(context)`.
 
 ## Skills (`.claude/skills/`)
+- `flutter-senior`: capas, SOLID, ciclo de vida, rendimiento, documentación y tests al escribir o refactorizar Dart. `SKILL.es.md` es traducción de referencia (no se carga): al editarla, actualizar ambas.
 - `flutter-ui`: interfaz, tema, fuentes, breakpoints y retoques sin romper responsive.
 - `add-project`: añadir un proyecto (fotos, pubspec, ARB, Entry) al portfolio.
 - `i18n-texts`: añadir/cambiar textos es/en y regenerar l10n.

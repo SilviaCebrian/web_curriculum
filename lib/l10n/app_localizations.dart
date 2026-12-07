@@ -935,19 +935,19 @@ abstract class AppLocalizations {
   /// No description provided for @flutterContent5Title.
   ///
   /// In es, this message translates to:
-  /// **'· Portal Inmertech 2023 - Actualidad'**
+  /// **'· Plataforma Inmertech 2023 - Actualidad'**
   String get flutterContent5Title;
 
   /// No description provided for @flutterContent5Subtitle.
   ///
   /// In es, this message translates to:
-  /// **'Plataforma web que contiene el portal de la empresa Inmertech. En ella se gestionan los usuarios, las licencias y los juegos que se juegan en la plataforma. También permite jugar a distintos juegos, también desarrollados en la misma.'**
+  /// **'Plataforma web de serious games para formación corporativa, en la que soy la desarrolladora principal desde 2023 (más de 1.500 commits). Reúne el portal de gestión y los juegos, que se definen por JSON para crear nuevos sin tocar código.\n\n· Portal: usuarios por roles (admin, partner, facilitador, gestor), licencias con historial de transacciones, creación de partidas y demos, soporte e informes en PDF y Excel.\n· Simuladores tipo novela visual (igualdad, liderazgo, negociación, conversaciones difíciles, gestión de conflictos, agile, sesgos...) con personajes, vídeos, audio, eventos (emails, WhatsApp, noticias) y resultados por competencias.\n· Módulo de IA: juegos con personajes conversacionales y evaluación por fases con OpenAI, servidos a través de un Cloudflare Worker para no exponer claves.\n· CEO Challenge: simulador de gestión empresarial a cinco años con competidores, finanzas y ventas por segmentos; un motor contrastado contra el modelo Excel de negocio y la partida representada como una ciudad animada.\n· Integración con Moodle (SCORM/LTI), Cloud Functions para el progreso de las partidas, reglas de seguridad de Firestore, Sentry y tests automáticos.'**
   String get flutterContent5Subtitle;
 
   /// No description provided for @flutterContent5Tecnologies.
   ///
   /// In es, this message translates to:
-  /// **'Firebase Auth, Storage & Hosting y librerías tales como fl_chart, pdf y alguna custom.'**
+  /// **'Firebase (Auth, Firestore, Storage, Hosting, Cloud Functions), GetX y Riverpod, OpenAI, Cloudflare Workers, SCORM/LTI, Sentry, Syncfusion y fl_chart, pdf, Excel.'**
   String get flutterContent5Tecnologies;
 
   /// No description provided for @flutterContent5Image1Title.
