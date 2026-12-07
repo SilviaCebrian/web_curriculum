@@ -85,7 +85,7 @@ class _HomePageState extends State<HomePage>
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             // En móvil los enlaces van en el menú: la barra comería ancho.
-            if (isDesktopWidth(screenWidth)) const SideLayout(),
+            if (showSideBar(screenWidth)) const SideLayout(),
             Expanded(
               child: Padding(
                 padding: EdgeInsets.only(

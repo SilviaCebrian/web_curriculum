@@ -130,7 +130,10 @@ class _AboutContentLeft extends StatelessWidget {
           ),
         ),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 10),
+          padding: EdgeInsets.symmetric(
+            horizontal: isScreenWide ? 50 : 24,
+            vertical: 10,
+          ),
           height: 300,
           alignment: Alignment.center,
           child: Column(
@@ -165,6 +168,7 @@ class _AboutContentLeft extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Flexible(
+                    flex: 5,
                     child: Text(
                       isScreenWide
                           ? AppLocalizations.of(context)!.yearsWorkingMultiText1
