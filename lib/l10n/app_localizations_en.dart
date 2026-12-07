@@ -100,7 +100,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get experienceSubtitle =>
-      'Building apps, games and websites since 2018. Lead developer at Inmertech since 2023.';
+      'Building apps, games and websites since 2018. Sole developer at Inmertech since 2023.';
 
   @override
   String get experienceEntry4Title => '· Inmertech  »  2023 - Present';
@@ -183,7 +183,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get otherKnowledge7Description =>
-      'OpenAI (assistants and chat), Wit AI and Google AI.';
+      'OpenAI (assistants and chat), Claude, Gemini, Wit AI and Google AI.';
 
   @override
   String get otherKnowledge8Title => 'Blockchain';
@@ -492,7 +492,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get flutterContent5Subtitle =>
-      'Web platform of serious games for corporate training, where I have been the lead developer since 2023 (over 1,500 commits). It brings together the management portal and the games, which are defined in JSON so new ones can be created without touching code. Integrated with Moodle (SCORM/LTI), with Cloud Functions, Firestore security rules, Sentry and automated tests.';
+      'Web platform of serious games for corporate training, where I have been the sole developer since 2023 (over 1,500 commits). It brings together the management portal and the games, which are defined in JSON so new ones can be created without touching code. Integrated with Moodle (SCORM/LTI), with Cloud Functions, Firestore security rules, Sentry and automated tests.';
 
   @override
   String get flutterContent5Tecnologies =>
