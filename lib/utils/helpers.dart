@@ -1,23 +1,24 @@
 import 'package:url_launcher/url_launcher.dart' as launcher;
 import 'package:url_launcher/url_launcher.dart';
 
-void launchURL(Uri uri) async {
-  if (await launcher.canLaunchUrl(uri)) {
-    await launcher.launchUrl(
+/// Abre [uri] fuera de la app. Devuelve `false` si no se pudo abrir.
+Future<bool> launchURL(Uri uri) async {
+  try {
+    return await launcher.launchUrl(
       uri,
       mode: LaunchMode.externalApplication,
     );
-  } else {
-    throw 'Could not launch $uri';
+  } catch (_) {
+    return false;
   }
 }
 
-//TODO: ver si funciona en release EL MAILTO
 void mailTo() {
   final Uri uri = Uri(
-      scheme: 'mailto',
-      path: 'silviacebrianruiz@gmail.com',
-      query: 'subject=Default Subject&body=Default body');
+    scheme: 'mailto',
+    path: 'silviacebrianruiz@gmail.com',
+    query: 'subject=${Uri.encodeComponent('Contacto desde la web')}',
+  );
   launchURL(uri);
 }
 

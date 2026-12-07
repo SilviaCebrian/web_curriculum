@@ -1,15 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:curriculum_web/theme/my_theme.dart';
 import 'package:curriculum_web/pages/home_page.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:curriculum_web/l10n/app_localizations.dart';
 
-Future main() async {
-  await dotenv.load(
-    fileName: "dotenv",
-  );
-
+void main() {
   runApp(const MyApp());
 }
 
@@ -19,7 +14,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Silvia Cebrián Ruiz',
+      onGenerateTitle: (context) => AppLocalizations.of(context)!.webTitle,
       debugShowCheckedModeBanner: false,
       theme: myTheme,
       localizationsDelegates: const [

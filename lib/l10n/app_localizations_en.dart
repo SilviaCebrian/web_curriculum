@@ -9,6 +9,30 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get tooltipLinkedin => 'Open LinkedIn';
+
+  @override
+  String get tooltipGithub => 'Open GitHub';
+
+  @override
+  String get tooltipMenu => 'Menu';
+
+  @override
+  String get tooltipEmail => 'Send email';
+
+  @override
+  String get tooltipScrollLeft => 'Previous';
+
+  @override
+  String get tooltipScrollRight => 'Next';
+
+  @override
+  String get scrollToBottom => 'Go to bottom';
+
+  @override
+  String get scrollToTop => 'Back to top';
+
+  @override
   String get webTitle => 'Silvia Cebrián Ruiz';
 
   @override
@@ -56,9 +80,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homeTabSubtitle =>
       'Cross-platform application development, Mobile applications,\n Websites, Smart contracts.';
-
-  @override
-  String get yearsWorking => '5';
 
   @override
   String get yearsWorkingMultiText1 =>
@@ -460,9 +481,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get flutterContent5Subtitle =>
       'Web platform containing the Inmertech company portal. It manages users, licenses, and games played on the platform. It also allows playing various games, also developed on the same platform.';
-
-  @override
-  String get flutterContent5UrlText1 => 'Inmertech Portal';
 
   @override
   String get flutterContent5Tecnologies =>
@@ -895,6 +913,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get solidityContent1Image3Description =>
       'Contato of the main NFT (Fugu), although the project has many more.';
+
+  @override
+  String get contactError =>
+      'The message could not be sent. Please try again later.';
+
+  @override
+  String get contactInvalidEmail => 'Invalid email';
+
+  @override
+  String get contactNotConfigured => 'The contact form is not available.';
 
   @override
   String get contactText => 'Contact';

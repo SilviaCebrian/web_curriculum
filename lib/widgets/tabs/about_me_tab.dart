@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:curriculum_web/utils/breakpoints.dart';
 import '../custom/animated_list.dart';
 import 'package:curriculum_web/l10n/app_localizations.dart';
 
@@ -12,12 +15,18 @@ class AboutMeTab extends StatefulWidget {
 class _AboutMeTabState extends State<AboutMeTab> {
   final GlobalKey _key = GlobalKey();
   final ScrollController _scrollController = ScrollController();
-  
+
   bool toBottom = true;
- 
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final bool isScreenWide = MediaQuery.sizeOf(context).width >= 1500;
+    final bool isScreenWide = isDesktop(context);
     return LayoutBuilder(
       builder: (p0, p1) {
         return Stack(
@@ -28,8 +37,9 @@ class _AboutMeTabState extends State<AboutMeTab> {
                 controller: _scrollController,
                 child: Padding(
                   key: _key,
-                  padding:
-                      EdgeInsets.symmetric(vertical: isScreenWide ? 30 : 10),
+                  padding: EdgeInsets.symmetric(
+                    vertical: isScreenWide ? 30 : 10,
+                  ),
                   child: isScreenWide
                       ? Flex(
                           mainAxisAlignment: MainAxisAlignment.start,
@@ -45,46 +55,53 @@ class _AboutMeTabState extends State<AboutMeTab> {
                             ),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                _MoreThingsWidget(isScreenWide),
-                              ],
-                            )
+                              children: [_MoreThingsWidget(isScreenWide)],
+                            ),
                           ],
                         )
                       : Padding(
                           padding: EdgeInsets.symmetric(
-                              horizontal:
-                                  MediaQuery.of(context).size.width * 0.05),
+                            horizontal: MediaQuery.sizeOf(context).width * 0.05,
+                          ),
                           child: Flex(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              direction: Axis.vertical,
-                              children: [
-                                const _AboutContentLeft(),
-                                const _AboutContentRight(),
-                                _MoreThingsWidget(isScreenWide),
-                              ]),
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            direction: Axis.vertical,
+                            children: [
+                              const _AboutContentLeft(),
+                              const _AboutContentRight(),
+                              _MoreThingsWidget(isScreenWide),
+                            ],
+                          ),
                         ),
                 ),
               ),
             ),
             Positioned(
-                bottom: 0,
-                right: 10,
-                child: FloatingActionButton(
-                  backgroundColor:
-                      Theme.of(context).primaryColor.withAlpha(100),
-                  child: Icon(toBottom ? Icons.expand_more : Icons.expand_less),
-                  onPressed: () {
-                    double position =
-                        toBottom ? _key.currentContext!.size!.height : 0;
-                    _scrollController.jumpTo(position);
+              bottom: 0,
+              right: 10,
+              child: FloatingActionButton(
+                tooltip: toBottom
+                    ? AppLocalizations.of(context)!.scrollToBottom
+                    : AppLocalizations.of(context)!.scrollToTop,
+                backgroundColor: Theme.of(context).primaryColor.withAlpha(100),
+                child: Icon(toBottom ? Icons.expand_more : Icons.expand_less),
+                onPressed: () {
+                  if (!_scrollController.hasClients) return;
+                  final double position = toBottom
+                      ? (_key.currentContext?.size?.height ?? 0).clamp(
+                          0.0,
+                          _scrollController.position.maxScrollExtent,
+                        )
+                      : 0;
+                  _scrollController.jumpTo(position);
 
-                    setState(() {
-                      toBottom = !toBottom;
-                    });
-                  },
-                )),
+                  setState(() {
+                    toBottom = !toBottom;
+                  });
+                },
+              ),
+            ),
           ],
         );
       },
@@ -97,73 +114,85 @@ class _AboutContentLeft extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isScreenWide = MediaQuery.of(context).size.width >= 500;
+    bool isScreenWide = MediaQuery.sizeOf(context).width >= 500;
     final primarycolor = Theme.of(context).primaryColor;
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 80),
-      width: 450,
-      height: 500,
-      decoration: BoxDecoration(
+    return LayoutBuilder(
+      builder: (context, constraints) => Container(
+        margin: const EdgeInsets.symmetric(vertical: 80),
+        // 450 en escritorio; en móvil no pasa del ancho disponible.
+        width: _fitWidth(450, constraints),
+        height: 500,
+        decoration: BoxDecoration(
           border: Border(
-        top: BorderSide(width: 1.5, color: primarycolor),
-        left: BorderSide(width: 1.5, color: primarycolor),
-        bottom: BorderSide(width: 1.5, color: primarycolor),
-      )),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 10),
-        height: 300,
-        alignment: Alignment.center,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Container(
-              alignment: Alignment.centerLeft,
-              child: RichText(
-                text: TextSpan(
-                  text: _getYearsWorking(),
-                  style: const TextStyle(
+            top: BorderSide(width: 1.5, color: primarycolor),
+            left: BorderSide(width: 1.5, color: primarycolor),
+            bottom: BorderSide(width: 1.5, color: primarycolor),
+          ),
+        ),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 10),
+          height: 300,
+          alignment: Alignment.center,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                alignment: Alignment.centerLeft,
+                child: RichText(
+                  text: TextSpan(
+                    text: _getYearsWorking(),
+                    style: const TextStyle(
                       height: 1,
                       color: Colors.white,
                       fontFamily: 'Dangrek',
-                      fontSize: 180),
-                  children: <TextSpan>[
-                    TextSpan(
+                      fontSize: 180,
+                    ),
+                    children: <TextSpan>[
+                      TextSpan(
                         text: '.',
                         style: TextStyle(
-                            color: primarycolor,
-                            fontFamily: 'Dangrek',
-                            fontSize: 150)),
-                  ],
+                          color: primarycolor,
+                          fontFamily: 'Dangrek',
+                          fontSize: 150,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
                     isScreenWide
                         ? AppLocalizations.of(context)!.yearsWorkingMultiText1
                         : AppLocalizations.of(context)!.yearsWorkingMultiText2,
                     textAlign: TextAlign.left,
                     style: const TextStyle(
-                        leadingDistribution:
-                            TextLeadingDistribution.proportional,
-                        color: Colors.white,
-                        fontFamily: 'Questrial',
-                        fontSize: 25)),
-                Expanded(
-                  child: Container(
+                      leadingDistribution: TextLeadingDistribution.proportional,
+                      color: Colors.white,
+                      fontFamily: 'Questrial',
+                      fontSize: 25,
+                    ),
+                  ),
+                  Expanded(
+                    child: Container(
                       margin: const EdgeInsets.only(bottom: 3, left: 20),
                       decoration: BoxDecoration(
-                          border: Border(
-                              bottom: BorderSide(
-                                  width: 2,
-                                  color: Theme.of(context).primaryColor)))),
-                )
-              ],
-            )
-          ],
+                        border: Border(
+                          bottom: BorderSide(
+                            width: 2,
+                            color: Theme.of(context).primaryColor,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -181,71 +210,90 @@ class _AboutContentRight extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 500,
-      height: 550,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10.0),
-                child: Text(AppLocalizations.of(context)!.experienceTitle,
+    return LayoutBuilder(
+      builder: (context, constraints) => SizedBox(
+        // 500 en escritorio; en móvil no pasa del ancho disponible.
+        width: _fitWidth(500, constraints),
+        height: 550,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10.0),
+                  child: Text(
+                    AppLocalizations.of(context)!.experienceTitle,
                     style: const TextStyle(
-                        color: Colors.white,
-                        fontFamily: 'Questrial',
-                        fontSize: 45)),
-              ),
-              const SizedBox(height: 5),
-              Text(AppLocalizations.of(context)!.experienceSubtitle,
-                  style: const TextStyle(
-                      leadingDistribution: TextLeadingDistribution.proportional,
-                      color: Colors.grey,
+                      color: Colors.white,
                       fontFamily: 'Questrial',
-                      fontSize: 18)),
-            ],
-          ),
-          Expanded(
-            flex: 1,
-            child: AnimatedCustomList(
-              fromTop: true,
-              items: [
-                _CurriculumEntryWidget(
+                      fontSize: 45,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  AppLocalizations.of(context)!.experienceSubtitle,
+                  style: const TextStyle(
+                    leadingDistribution: TextLeadingDistribution.proportional,
+                    color: Colors.grey,
+                    fontFamily: 'Questrial',
+                    fontSize: 18,
+                  ),
+                ),
+              ],
+            ),
+            Expanded(
+              flex: 1,
+              child: AnimatedCustomList(
+                fromTop: true,
+                items: [
+                  _CurriculumEntryWidget(
                     context: context,
                     text1: AppLocalizations.of(context)!.experienceEntry2Title,
                     list: [
                       AppLocalizations.of(context)!.experienceEntry2Example1,
                       AppLocalizations.of(context)!.experienceEntry2Example2,
-                    ]),
-                _CurriculumEntryWidget(
+                    ],
+                  ),
+                  _CurriculumEntryWidget(
                     context: context,
                     text1: AppLocalizations.of(context)!.experienceEntry1Title,
                     list: [
                       AppLocalizations.of(context)!.experienceEntry1Example1,
                       AppLocalizations.of(context)!.experienceEntry1Example2,
                       AppLocalizations.of(context)!.experienceEntry1Example3,
-                    ]),
-                _CurriculumEntryWidget(
+                    ],
+                  ),
+                  _CurriculumEntryWidget(
                     context: context,
                     text1: AppLocalizations.of(context)!.experienceEntry3Title,
                     list: [
                       AppLocalizations.of(context)!.experienceEntry3Example1,
-                    ]),
-              ],
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 5.0, vertical: 15),
-              initialDelay: 500,
-              direction: Axis.vertical,
-              height: 400,
+                    ],
+                  ),
+                ],
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 5.0,
+                  vertical: 15,
+                ),
+                initialDelay: 500,
+                direction: Axis.vertical,
+                height: 400,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 }
+
+/// Ancho fijo de diseño, acotado al ancho disponible si está limitado
+/// (en escritorio los bloques van en un `Row` con ancho no acotado).
+double _fitWidth(double width, BoxConstraints constraints) =>
+    constraints.hasBoundedWidth ? math.min(width, constraints.maxWidth) : width;
 
 class _CurriculumEntryWidget extends StatelessWidget {
   const _CurriculumEntryWidget({
@@ -266,29 +314,37 @@ class _CurriculumEntryWidget extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: 15.0),
-          child: Text(text1,
-              style: TextStyle(
-                  color: Theme.of(context).primaryColor,
-                  fontFamily: 'Boogaloo',
-                  fontSize: 25)),
+          child: Text(
+            text1,
+            style: TextStyle(
+              color: Theme.of(context).primaryColor,
+              fontFamily: 'Boogaloo',
+              fontSize: 25,
+            ),
+          ),
         ),
         Padding(
           padding: const EdgeInsets.only(left: 8.0),
           child: ListView(
             shrinkWrap: true,
             children: list
-                .map((item) => Padding(
-                      padding: const EdgeInsets.only(bottom: 10.0, left: 10),
-                      child: Text(item,
-                          style: const TextStyle(
-                              color: Color.fromARGB(255, 255, 255, 255),
-                              fontFamily: 'Questrial',
-                              fontSize: 18)),
-                    ))
+                .map(
+                  (item) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10.0, left: 10),
+                    child: Text(
+                      item,
+                      style: const TextStyle(
+                        color: Color.fromARGB(255, 255, 255, 255),
+                        fontFamily: 'Questrial',
+                        fontSize: 18,
+                      ),
+                    ),
+                  ),
+                )
                 .toList(),
             // children: listItems,
           ),
-        )
+        ),
       ],
     );
   }
@@ -310,35 +366,35 @@ class _MoreThingsWidget extends StatelessWidget {
           fromTop: false,
           items: [
             _KnowledgeItemWidget(
-                knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                iconRoute: "assets/icons/code.png",
-                text1: AppLocalizations.of(context)!.otherKnowledge2Title,
-                text2:
-                    AppLocalizations.of(context)!.otherKnowledge2Description),
+              knowledgeWidgetHeight: _knowledgeWidgetHeight,
+              iconRoute: "assets/icons/code.png",
+              text1: AppLocalizations.of(context)!.otherKnowledge2Title,
+              text2: AppLocalizations.of(context)!.otherKnowledge2Description,
+            ),
             _KnowledgeItemWidget(
-                knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                iconRoute: "assets/icons/herramienta.png",
-                text1: AppLocalizations.of(context)!.otherKnowledge3Title,
-                text2:
-                    AppLocalizations.of(context)!.otherKnowledge3Description),
+              knowledgeWidgetHeight: _knowledgeWidgetHeight,
+              iconRoute: "assets/icons/herramienta.png",
+              text1: AppLocalizations.of(context)!.otherKnowledge3Title,
+              text2: AppLocalizations.of(context)!.otherKnowledge3Description,
+            ),
             _KnowledgeItemWidget(
-                knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                iconRoute: "assets/icons/firebase.png",
-                text1: AppLocalizations.of(context)!.otherKnowledge15Title,
-                text2:
-                    AppLocalizations.of(context)!.otherKnowledge15Description),
+              knowledgeWidgetHeight: _knowledgeWidgetHeight,
+              iconRoute: "assets/icons/firebase.png",
+              text1: AppLocalizations.of(context)!.otherKnowledge15Title,
+              text2: AppLocalizations.of(context)!.otherKnowledge15Description,
+            ),
             _KnowledgeItemWidget(
-                knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                iconRoute: "assets/icons/bd.png",
-                text1: AppLocalizations.of(context)!.otherKnowledge4Title,
-                text2:
-                    AppLocalizations.of(context)!.otherKnowledge4Description),
+              knowledgeWidgetHeight: _knowledgeWidgetHeight,
+              iconRoute: "assets/icons/bd.png",
+              text1: AppLocalizations.of(context)!.otherKnowledge4Title,
+              text2: AppLocalizations.of(context)!.otherKnowledge4Description,
+            ),
             _KnowledgeItemWidget(
-                knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                iconRoute: "assets/icons/seo.png",
-                text1: AppLocalizations.of(context)!.otherKnowledge5Title,
-                text2:
-                    AppLocalizations.of(context)!.otherKnowledge5Description),
+              knowledgeWidgetHeight: _knowledgeWidgetHeight,
+              iconRoute: "assets/icons/seo.png",
+              text1: AppLocalizations.of(context)!.otherKnowledge5Title,
+              text2: AppLocalizations.of(context)!.otherKnowledge5Description,
+            ),
           ],
           padding: EdgeInsets.zero,
           initialDelay: 1700,
@@ -351,35 +407,43 @@ class _MoreThingsWidget extends StatelessWidget {
             fromTop: false,
             items: [
               _KnowledgeItemWidget(
-                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                  iconRoute: "assets/icons/version_control_2.png",
-                  text1: AppLocalizations.of(context)!.otherKnowledge11Title,
-                  text2: AppLocalizations.of(context)!
-                      .otherKnowledge11Description),
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/version_control_2.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge11Title,
+                text2: AppLocalizations.of(
+                  context,
+                )!.otherKnowledge11Description,
+              ),
               _KnowledgeItemWidget(
-                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                  iconRoute: "assets/icons/ux_ui.png",
-                  text1: AppLocalizations.of(context)!.otherKnowledge12Title,
-                  text2: AppLocalizations.of(context)!
-                      .otherKnowledge12Description),
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/ux_ui.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge12Title,
+                text2: AppLocalizations.of(
+                  context,
+                )!.otherKnowledge12Description,
+              ),
               _KnowledgeItemWidget(
-                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                  iconRoute: "assets/icons/architecture_patterns.png",
-                  text1: AppLocalizations.of(context)!.otherKnowledge13Title,
-                  text2: AppLocalizations.of(context)!
-                      .otherKnowledge13Description),
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/architecture_patterns.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge13Title,
+                text2: AppLocalizations.of(
+                  context,
+                )!.otherKnowledge13Description,
+              ),
               _KnowledgeItemWidget(
-                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                  iconRoute: "assets/icons/gestion.png",
-                  text1: AppLocalizations.of(context)!.otherKnowledge14Title,
-                  text2: AppLocalizations.of(context)!
-                      .otherKnowledge14Description),
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/gestion.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge14Title,
+                text2: AppLocalizations.of(
+                  context,
+                )!.otherKnowledge14Description,
+              ),
               _KnowledgeItemWidget(
-                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                  iconRoute: "assets/icons/traducir.png",
-                  text1: AppLocalizations.of(context)!.otherKnowledge1Title,
-                  text2:
-                      AppLocalizations.of(context)!.otherKnowledge1Description),
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/traducir.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge1Title,
+                text2: AppLocalizations.of(context)!.otherKnowledge1Description,
+              ),
             ],
             padding: _isScreenWide ? EdgeInsets.zero : EdgeInsets.zero,
             initialDelay: 1600,
@@ -393,35 +457,37 @@ class _MoreThingsWidget extends StatelessWidget {
             fromTop: false,
             items: [
               _KnowledgeItemWidget(
-                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                  iconRoute: "assets/icons/ar.png",
-                  text1: AppLocalizations.of(context)!.otherKnowledge6Title,
-                  text2:
-                      AppLocalizations.of(context)!.otherKnowledge6Description),
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/ar.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge6Title,
+                text2: AppLocalizations.of(context)!.otherKnowledge6Description,
+              ),
               _KnowledgeItemWidget(
-                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                  iconRoute: "assets/icons/ai.png",
-                  text1: AppLocalizations.of(context)!.otherKnowledge7Title,
-                  text2:
-                      AppLocalizations.of(context)!.otherKnowledge7Description),
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/ai.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge7Title,
+                text2: AppLocalizations.of(context)!.otherKnowledge7Description,
+              ),
               _KnowledgeItemWidget(
-                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                  iconRoute: "assets/icons/blockchain.png",
-                  text1: AppLocalizations.of(context)!.otherKnowledge8Title,
-                  text2:
-                      AppLocalizations.of(context)!.otherKnowledge8Description),
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/blockchain.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge8Title,
+                text2: AppLocalizations.of(context)!.otherKnowledge8Description,
+              ),
               _KnowledgeItemWidget(
-                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                  iconRoute: "assets/icons/design.png",
-                  text1: AppLocalizations.of(context)!.otherKnowledge9Title,
-                  text2:
-                      AppLocalizations.of(context)!.otherKnowledge9Description),
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/design.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge9Title,
+                text2: AppLocalizations.of(context)!.otherKnowledge9Description,
+              ),
               _KnowledgeItemWidget(
-                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                  iconRoute: "assets/icons/robot.png",
-                  text1: AppLocalizations.of(context)!.otherKnowledge10Title,
-                  text2: AppLocalizations.of(context)!
-                      .otherKnowledge10Description),
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/robot.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge10Title,
+                text2: AppLocalizations.of(
+                  context,
+                )!.otherKnowledge10Description,
+              ),
             ],
             padding: _isScreenWide ? EdgeInsets.zero : EdgeInsets.zero,
             initialDelay: 1600,
@@ -449,7 +515,7 @@ class _KnowledgeItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isScreenWide = MediaQuery.of(context).size.width >= 1500;
+    final bool isScreenWide = isDesktop(context);
     return Container(
       height: isScreenWide ? 0 : knowledgeWidgetHeight,
       alignment: Alignment.center,
@@ -473,21 +539,25 @@ class _KnowledgeItemWidget extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.only(top: 8.0),
-              child: Text(text1,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: Theme.of(context).primaryColor,
-                      fontFamily: 'Questrial',
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold)),
+              child: Text(
+                text1,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Theme.of(context).primaryColor,
+                  fontFamily: 'Questrial',
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ),
             Text(
               text2,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                  color: Color.fromARGB(255, 255, 255, 255),
-                  fontFamily: 'Questrial',
-                  fontSize: 14),
+                color: Color.fromARGB(255, 255, 255, 255),
+                fontFamily: 'Questrial',
+                fontSize: 14,
+              ),
             ),
           ],
         ),

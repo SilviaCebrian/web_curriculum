@@ -1,101 +1,58 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
   <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
+    Placeholder replaced by the `--base-href` argument of `flutter build web`.
+    This site is served under /curriculum/, so build with:
+      flutter build web --base-href /curriculum/
+    The path has to start and end with a slash "/".
   -->
-  <base href="/curriculum/">
+  <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Web curriculum">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Currículum y portfolio de Silvia Cebrián Ruiz, programadora senior full stack: aplicaciones multiplataforma y móviles con Flutter, juegos y realidad aumentada con Unity, y smart contracts con Solidity.">
+  <meta name="author" content="Silvia Cebrián Ruiz">
+  <meta name="theme-color" content="#141218">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Silvia Cebrián Ruiz — Programadora Senior Full Stack (Flutter y Unity)">
+  <meta property="og:description" content="Currículum y portfolio: apps multiplataforma y móviles con Flutter, juegos y realidad aumentada con Unity, smart contracts con Solidity.">
+  <meta property="og:site_name" content="Silvia Cebrián Ruiz">
 
   <!-- iOS meta tags & icons -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="curriculum_web">
+  <meta name="apple-mobile-web-app-title" content="Silvia Cebrián">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
-  <title>curriculum_web</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Silvia Cebrián Ruiz — Programadora Senior Full Stack (Flutter y Unity)</title>
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
-  <!-- This script installs service_worker.js to provide PWA functionality to
-       application. For more information, see:
-       https://developers.google.com/web/fundamentals/primers/service-workers -->
-  <script>
-    var serviceWorkerVersion = '637918829';
-    var scriptLoaded = false;
-    function loadMainDartJs() {
-      if (scriptLoaded) {
-        return;
-      }
-      scriptLoaded = true;
-      var scriptTag = document.createElement('script');
-      scriptTag.src = 'main.dart.js';
-      scriptTag.type = 'application/javascript';
-      document.body.append(scriptTag);
-    }
-
-    if ('serviceWorker' in navigator) {
-      // Service workers are supported. Use them.
-      window.addEventListener('load', function () {
-        // Wait for registration to finish before dropping the <script> tag.
-        // Otherwise, the browser will load the script multiple times,
-        // potentially different versions.
-        var serviceWorkerUrl = 'flutter_service_worker.js?v=' + serviceWorkerVersion;
-        navigator.serviceWorker.register(serviceWorkerUrl)
-          .then((reg) => {
-            function waitForActivation(serviceWorker) {
-              serviceWorker.addEventListener('statechange', () => {
-                if (serviceWorker.state == 'activated') {
-                  console.log('Installed new service worker.');
-                  loadMainDartJs();
-                }
-              });
-            }
-            if (!reg.active && (reg.installing || reg.waiting)) {
-              // No active web worker and we have installed or are installing
-              // one for the first time. Simply wait for it to activate.
-              waitForActivation(reg.installing || reg.waiting);
-            } else if (!reg.active.scriptURL.endsWith(serviceWorkerVersion)) {
-              // When the app updates the serviceWorkerVersion changes, so we
-              // need to ask the service worker to update.
-              console.log('New service worker available.');
-              reg.update();
-              waitForActivation(reg.installing);
-            } else {
-              // Existing service worker is still good.
-              console.log('Loading app from service worker.');
-              loadMainDartJs();
-            }
-          });
-
-        // If service worker doesn't succeed in a reasonable amount of time,
-        // fallback to plaint <script> tag.
-        setTimeout(() => {
-          if (!scriptLoaded) {
-            console.warn(
-              'Failed to load app from service worker. Falling back to plain <script> tag.',
-            );
-            loadMainDartJs();
-          }
-        }, 4000);
-      });
-    } else {
-      // Service workers not supported. Just drop the <script> tag.
-      loadMainDartJs();
-    }
-  </script>
+  <noscript>
+    <h1>Silvia Cebrián Ruiz</h1>
+    <p><strong>Programadora Senior Full Stack.</strong> Desarrollo de aplicaciones multiplataforma, aplicaciones móviles, webs y smart contracts.</p>
+    <p>Desde que terminé mis estudios en 2018, he estado trabajando en diferentes entornos y proyectos:</p>
+    <ul>
+      <li><strong>Flutter</strong> (2020 - actualidad): aplicaciones móviles y páginas web. Portal Inmertech, Petit App, Plataforma Aiju, Lista de la compra.</li>
+      <li><strong>Unity</strong> (2018 - 2023): minijuegos 2D/3D con juguetes reales, aplicaciones con realidad aumentada e inteligencia artificial, proyectos para empresas.</li>
+      <li><strong>Solidity</strong> (2021 - 2022): proyecto propio con smart contracts de juego NFT (Fuguland).</li>
+    </ul>
+    <p>
+      <a href="https://linkedin.com/in/silvia-c-95a434169/">LinkedIn</a> ·
+      <a href="https://github.com/SilviaCebrian">GitHub</a> ·
+      <a href="mailto:silviacebrianruiz@gmail.com">silviacebrianruiz@gmail.com</a>
+    </p>
+    <p>Esta web necesita JavaScript para mostrarse completa.</p>
+  </noscript>
+  <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

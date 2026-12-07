@@ -98,6 +98,54 @@ abstract class AppLocalizations {
     Locale('es'),
   ];
 
+  /// No description provided for @tooltipLinkedin.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir LinkedIn'**
+  String get tooltipLinkedin;
+
+  /// No description provided for @tooltipGithub.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir GitHub'**
+  String get tooltipGithub;
+
+  /// No description provided for @tooltipMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Menú'**
+  String get tooltipMenu;
+
+  /// No description provided for @tooltipEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviar email'**
+  String get tooltipEmail;
+
+  /// No description provided for @tooltipScrollLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Anterior'**
+  String get tooltipScrollLeft;
+
+  /// No description provided for @tooltipScrollRight.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente'**
+  String get tooltipScrollRight;
+
+  /// No description provided for @scrollToBottom.
+  ///
+  /// In es, this message translates to:
+  /// **'Ir al final'**
+  String get scrollToBottom;
+
+  /// No description provided for @scrollToTop.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver arriba'**
+  String get scrollToTop;
+
   /// No description provided for @webTitle.
   ///
   /// In es, this message translates to:
@@ -193,12 +241,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Desarrollo de aplicaciones multiplataforma, Aplicaciones móviles,\n Webs, Smart contracts.'**
   String get homeTabSubtitle;
-
-  /// No description provided for @yearsWorking.
-  ///
-  /// In es, this message translates to:
-  /// **'5'**
-  String get yearsWorking;
 
   /// No description provided for @yearsWorkingMultiText1.
   ///
@@ -901,12 +943,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Plataforma web que contiene el portal de la empresa Inmertech. En ella se gestionan los usuarios, las licencias y los juegos que se juegan en la plataforma. También permite jugar a distintos juegos, también desarrollados en la misma.'**
   String get flutterContent5Subtitle;
-
-  /// No description provided for @flutterContent5UrlText1.
-  ///
-  /// In es, this message translates to:
-  /// **'Portal Inmertech'**
-  String get flutterContent5UrlText1;
 
   /// No description provided for @flutterContent5Tecnologies.
   ///
@@ -1651,6 +1687,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Contato del NFT estrella (Fugu), aunque el proyecto tiene muchos más.'**
   String get solidityContent1Image3Description;
+
+  /// No description provided for @contactError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo enviar el mensaje. Inténtalo más tarde.'**
+  String get contactError;
+
+  /// No description provided for @contactInvalidEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Email no válido'**
+  String get contactInvalidEmail;
+
+  /// No description provided for @contactNotConfigured.
+  ///
+  /// In es, this message translates to:
+  /// **'El formulario de contacto no está disponible.'**
+  String get contactNotConfigured;
 
   /// No description provided for @contactText.
   ///

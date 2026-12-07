@@ -8,20 +8,20 @@ description: Usar al tocar la interfaz de la web (colores, márgenes, alineado, 
 ## Estructura
 - `lib/main.dart`: MaterialApp con `myTheme`, delegates de l10n y `HomePage`.
 - `lib/pages/home_page.dart`: `Scaffold` con `SideLayout` (iconos linkedin/github a la izquierda) + `LayoutBuilder`.
-  **Breakpoint principal: `constraints.maxWidth < 1500` -> `MobileView`, si no `DesktopView`.**
+  **Breakpoint principal: `isDesktopWidth(constraints.maxWidth)` (`lib/utils/breakpoints.dart`, `kDesktopBreakpoint` = 1500) -> `DesktopView`, si no `MobileView`.** `?tab=N` en la URL abre la pestaña N.
   Aquí se crean las 4 pestañas (`ContentView(tab: CustomTab, content: ...)`) y el `TabController`.
 - `lib/views/base_view.dart`: `BaseView` (abstracta), `ContentViewWidget` (título arriba, `TabBarView`, copyright), `EmailViewWidget`, `ContentView`.
 - `lib/views/desktop_view.dart` / `mobile_view.dart`: solo cambian la barra de pestañas (desktop: `CustomTabBar`; mobile: botón que abre `CustomDrawer` vía `scaffoldKey`).
 - `lib/widgets/tabs/`: `home_tab`, `about_me_tab`, `projects_tab`, `contact_tab`. Cada una decide su layout con `MediaQuery`/`LayoutBuilder`.
-- `lib/widgets/tabs/projects_tab_widgets/`: `flutter_/unity_/solidity_experience.dart` (ver skill `add-project`).
+- Proyectos: datos en `lib/data/projects.dart`, pintados por `lib/widgets/tabs/projects_tab_widgets/project_widgets.dart` (ver skill `add-project`).
 - `lib/widgets/header/`: `custom_tab`, `custom_tab_bar`, `custom_drawer`.
-- `lib/widgets/custom/`: `animated_list`, `close_button_animated`, `custom_full_screen_widget` (imagen a pantalla completa, también usa 1500).
+- `lib/widgets/custom/`: `animated_list`, `close_button_animated`, `custom_full_screen_widget` (imagen a pantalla completa).
 - `lib/utils/helpers.dart`: `launchURL(Uri)`, `mailTo`, `linkedin`, `github`, `telegram`, `twitter`. Los enlaces externos se añaden aquí.
 
 ## Breakpoints
-- `1500` px de ancho = desktop (home_page, about_me, contact, home_tab, custom_full_screen). Reutiliza ese valor, no inventes otro.
+- Desktop = ancho >= `kDesktopBreakpoint` (1500). Usa siempre `isDesktop(context)` / `isDesktopWidth(w)` de `lib/utils/breakpoints.dart`, nunca el número a mano.
 - `500` px en `about_me_tab` para una subsección concreta.
-- Patrón: `final bool isScreenWide = MediaQuery.sizeOf(context).width >= 1500;` y valores condicionales (`isScreenWide ? a : b`).
+- Patrón: `final bool isScreenWide = isDesktop(context);` y valores condicionales (`isScreenWide ? a : b`).
 
 ## Tema y fuentes
 - `lib/theme/my_theme.dart`: `ThemeData.dark()`, `primaryColor = 0xFF9E62B9` (morado), fondo del `colorScheme`, snackbar `0xFF161616`.
@@ -30,7 +30,6 @@ description: Usar al tocar la interfaz de la web (colores, márgenes, alineado, 
   - **Dangrek**: título/nombre, `EmailViewWidget`, títulos de contacto y de sección (grandes).
   - **Boogaloo**: pestañas (`CustomTab`), drawer, el punto morado del título, subtítulos de home/about.
   - **Questrial**: texto de cuerpo, párrafos, copyright.
-  - **Chilanka**: declarada; comprobar con grep antes de asumir uso.
 - Texto principal `Colors.white`; secundario `Colors.grey`.
 
 ## Convenciones
@@ -44,4 +43,4 @@ description: Usar al tocar la interfaz de la web (colores, márgenes, alineado, 
 2. Cambia solo el valor (color, `EdgeInsets`, `alignment`); no pases tamaños fijos en px si había `MediaQuery`/proporciones.
 3. Si el valor es distinto en desktop y móvil, edita ambas ramas de `isScreenWide`.
 4. Colores: prefiere el del tema. Márgenes: respeta los existentes (`Padding(right: 50)` en proyectos).
-5. Verifica con `flutter analyze` y, si puedes, mira a 1499 y 1500 px de ancho.
+5. Verifica con `flutter analyze` y, si puedes, pasa la skill `ui-review` (capturas en 4 anchos).

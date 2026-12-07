@@ -9,6 +9,30 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get tooltipLinkedin => 'Abrir LinkedIn';
+
+  @override
+  String get tooltipGithub => 'Abrir GitHub';
+
+  @override
+  String get tooltipMenu => 'Menú';
+
+  @override
+  String get tooltipEmail => 'Enviar email';
+
+  @override
+  String get tooltipScrollLeft => 'Anterior';
+
+  @override
+  String get tooltipScrollRight => 'Siguiente';
+
+  @override
+  String get scrollToBottom => 'Ir al final';
+
+  @override
+  String get scrollToTop => 'Volver arriba';
+
+  @override
   String get webTitle => 'Silvia Cebrián Ruiz';
 
   @override
@@ -56,9 +80,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get homeTabSubtitle =>
       'Desarrollo de aplicaciones multiplataforma, Aplicaciones móviles,\n Webs, Smart contracts.';
-
-  @override
-  String get yearsWorking => '5';
 
   @override
   String get yearsWorkingMultiText1 =>
@@ -461,9 +482,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get flutterContent5Subtitle =>
       'Plataforma web que contiene el portal de la empresa Inmertech. En ella se gestionan los usuarios, las licencias y los juegos que se juegan en la plataforma. También permite jugar a distintos juegos, también desarrollados en la misma.';
-
-  @override
-  String get flutterContent5UrlText1 => 'Portal Inmertech';
 
   @override
   String get flutterContent5Tecnologies =>
@@ -897,6 +915,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get solidityContent1Image3Description =>
       'Contato del NFT estrella (Fugu), aunque el proyecto tiene muchos más.';
+
+  @override
+  String get contactError =>
+      'No se pudo enviar el mensaje. Inténtalo más tarde.';
+
+  @override
+  String get contactInvalidEmail => 'Email no válido';
+
+  @override
+  String get contactNotConfigured =>
+      'El formulario de contacto no está disponible.';
 
   @override
   String get contactText => 'Contacto';

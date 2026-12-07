@@ -97,7 +97,7 @@ class EmailViewWidget extends StatelessWidget {
         style: ButtonStyle(
             overlayColor:
                 WidgetStatePropertyAll(Theme.of(context).primaryColor)),
-        onPressed: () => helper.mailTo,
+        onPressed: helper.mailTo,
         child: Align(
           alignment: Alignment.center,
           child: RichText(

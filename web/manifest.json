@@ -1,12 +1,12 @@
 {
-    "name": "curriculum_web",
-    "short_name": "curriculum_web",
+    "name": "Silvia Cebrián Ruiz — Programadora Senior Full Stack",
+    "short_name": "Silvia Cebrián",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "Web curriculum",
-    "orientation": "portrait-primary",
+    "background_color": "#141218",
+    "theme_color": "#9E62B9",
+    "description": "Currículum y portfolio de Silvia Cebrián Ruiz: Flutter, Unity y Solidity.",
+    "lang": "es",
     "prefer_related_applications": false,
     "icons": [
         {

@@ -1,10 +1,9 @@
-// ignore_for_file: avoid_print
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:curriculum_web/l10n/app_localizations.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:emailjs/emailjs.dart' as emailjs;
 import 'package:curriculum_web/utils/helpers.dart' as helper;
+import 'package:curriculum_web/utils/breakpoints.dart';
 
 //https://dashboard.emailjs.com/admin/templates/em0l598
 // Para mandar los _emailForm se utiliza el servicio de emailjs con 200 emails gratis al mes.
@@ -22,9 +21,15 @@ class _ContactTabState extends State<ContactTab> {
   final ScrollController _scrollController = ScrollController();
 
   @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final Size size = MediaQuery.sizeOf(context);
-    final bool isScreenWide = size.width >= 1500;
+    final bool isScreenWide = isDesktopWidth(size.width);
     return LayoutBuilder(
       builder: (p0, p1) {
         return SingleChildScrollView(
@@ -57,7 +62,7 @@ class _ContentBase extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isScreenWide = MediaQuery.sizeOf(context).width >= 1500;
+    final bool isScreenWide = isDesktop(context);
     return Container(
       padding: EdgeInsets.only(left: 50, right: 50, top: isScreenWide ? 0 : 50),
       width: MediaQuery.sizeOf(context).width / (isScreenWide ? 3 : 1),
@@ -71,7 +76,7 @@ class _AboutContentLeft extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isScreenWide = MediaQuery.sizeOf(context).width >= 1500;
+    final bool isScreenWide = isDesktop(context);
     return _ContentBase(Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisAlignment: MainAxisAlignment.start,
@@ -90,7 +95,7 @@ class _AboutContentLeft extends StatelessWidget {
           ),
         ),
         SizedBox(
-          height: MediaQuery.of(context).size.height / 2,
+          height: MediaQuery.sizeOf(context).height / 2,
           child: Padding(
             padding: EdgeInsets.only(left: 8.0, bottom: isScreenWide ? 50 : 0),
             child: Column(
@@ -159,22 +164,90 @@ class _AboutContentRight extends StatefulWidget {
 }
 
 class _AboutContentRightState extends State<_AboutContentRight> {
-  late String _nameForm, _emailForm, _msgForm;
+  // Claves públicas de EmailJS: se pasan con --dart-define-from-file=emailjs.json
+  static const String _serviceId = String.fromEnvironment('EMAILJS_SERVICE_KEY');
+  static const String _templateId =
+      String.fromEnvironment('EMAILJS_TEMPLATE_KEY');
+  static const String _publicKey = String.fromEnvironment('EMAILJS_PUBLIC_KEY');
+
+  static final RegExp _emailRegExp =
+      RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]{2,}$');
+
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _msgController = TextEditingController();
+  bool _sending = false;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _msgController.dispose();
+    super.dispose();
+  }
+
+  void _showSnackBar(String text, {bool error = false}) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        backgroundColor: error ? Colors.red.shade700 : null,
+        content: Text(text, style: const TextStyle(color: Colors.white)),
+      ),
+    );
+  }
+
+  Future<void> _send() async {
+    if (_sending) return;
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+
+    if (_serviceId.isEmpty || _templateId.isEmpty || _publicKey.isEmpty) {
+      _showSnackBar(AppLocalizations.of(context)!.contactNotConfigured,
+          error: true);
+      return;
+    }
+
+    setState(() => _sending = true);
+    //values same than template in website -> see top
+    final Map<String, dynamic> templateParams = {
+      'user_name': _nameController.text.trim(),
+      'user_email': _emailController.text.trim(),
+      'message': _msgController.text.trim(),
+    };
+    try {
+      await emailjs.send(
+        _serviceId,
+        _templateId,
+        templateParams,
+        const emailjs.Options(publicKey: _publicKey),
+      );
+      if (!mounted) return;
+      _formKey.currentState?.reset();
+      _nameController.clear();
+      _emailController.clear();
+      _msgController.clear();
+      _showSnackBar(AppLocalizations.of(context)!.emailSended);
+    } catch (_) {
+      if (!mounted) return;
+      _showSnackBar(AppLocalizations.of(context)!.contactError, error: true);
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final formKey = GlobalKey<FormState>();
+    final l10n = AppLocalizations.of(context)!;
     return _ContentBase(
       Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(AppLocalizations.of(context)!.contactAlternativeText,
+          Text(l10n.contactAlternativeText,
               textAlign: TextAlign.start,
               style: const TextStyle(
                   color: Colors.white, fontFamily: 'Dangrek', fontSize: 32)),
           Form(
-            key: formKey,
+            key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -183,12 +256,13 @@ class _AboutContentRightState extends State<_AboutContentRight> {
                     Padding(
                       padding: const EdgeInsets.only(top: 100.0),
                       child: _TextFieldCustom(
-                          AppLocalizations.of(context)!.askName,
-                          AppLocalizations.of(context)!.nameText +
-                              AppLocalizations.of(context)!.symbolText,
-                          Icons.person,
-                          false,
-                          ((p0) => _nameForm = p0!)),
+                        hint: l10n.askName,
+                        label: l10n.nameText + l10n.symbolText,
+                        icon: Icons.person,
+                        controller: _nameController,
+                        maxLength: 100,
+                        enabled: !_sending,
+                      ),
                     ),
                     Positioned(
                       right: 1,
@@ -205,24 +279,30 @@ class _AboutContentRightState extends State<_AboutContentRight> {
                   ],
                 ),
                 _TextFieldCustom(
-                  AppLocalizations.of(context)!.askEmail,
-                  AppLocalizations.of(context)!.emailText +
-                      AppLocalizations.of(context)!.symbolText,
-                  Icons.mail,
-                  false,
-                  ((p0) => _emailForm = p0!),
+                  hint: l10n.askEmail,
+                  label: l10n.emailText + l10n.symbolText,
+                  icon: Icons.mail,
+                  controller: _emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  maxLength: 254,
+                  enabled: !_sending,
+                  extraValidator: (value) => _emailRegExp.hasMatch(value)
+                      ? null
+                      : l10n.contactInvalidEmail,
                 ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     _TextFieldCustom(
-                        AppLocalizations.of(context)!.messageText,
-                        AppLocalizations.of(context)!.messageText +
-                            AppLocalizations.of(context)!.symbolText,
-                        Icons.text_fields,
-                        true,
-                        ((p0) => _msgForm = p0!)),
-                    _ButtonForm(formKey, _nameForm, _emailForm, _msgForm)
+                      hint: l10n.messageText,
+                      label: l10n.messageText + l10n.symbolText,
+                      icon: Icons.text_fields,
+                      controller: _msgController,
+                      multiline: true,
+                      maxLength: 2000,
+                      enabled: !_sending,
+                    ),
+                    _ButtonForm(sending: _sending, onPressed: _send),
                   ],
                 )
               ],
@@ -235,9 +315,9 @@ class _AboutContentRightState extends State<_AboutContentRight> {
 }
 
 class _ButtonForm extends StatelessWidget {
-  final GlobalKey<FormState> formKey;
-  final String nameForm, emailForm, msgForm;
-  const _ButtonForm(this.formKey, this.nameForm, this.emailForm, this.msgForm);
+  final bool sending;
+  final VoidCallback onPressed;
+  const _ButtonForm({required this.sending, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -247,42 +327,17 @@ class _ButtonForm extends StatelessWidget {
         style: ButtonStyle(
             backgroundColor:
                 WidgetStatePropertyAll(Theme.of(context).primaryColor)),
-        onPressed: () async {
-          if (formKey.currentState!.validate()) {
-            formKey.currentState?.save();
-            //values same than template in website -> see top
-            Map<String, dynamic> templateParams = {
-              'user_name': nameForm,
-              'user_email': emailForm,
-              'message': msgForm
-            };
-            try {
-              await emailjs.send(
-                dotenv.get('EMAILJS_SERVICE_KEY'),
-                dotenv.get('EMAILJS_TEMPLATE_KEY'),
-                templateParams,
-                emailjs.Options(
-                  publicKey: dotenv.get('EMAILJS_PUBLIC_KEY'),
-                  privateKey: dotenv.get('EMAILJS_PRIVATE_KEY'),
-                ),
-              );
-              if (!context.mounted) return;
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                    content: Text(
-                  AppLocalizations.of(context)!.emailSended,
-                  style: const TextStyle(color: Colors.white),
-                )),
-              );
-              // print('Email sended.');
-            } catch (error) {
-              print(error.toString());
-            }
-          }
-        },
+        onPressed: sending ? null : onPressed,
         child: Padding(
           padding: const EdgeInsets.all(10.0),
-          child: Text(AppLocalizations.of(context)!.contactAction),
+          child: sending
+              ? const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(
+                      strokeWidth: 2, color: Colors.white),
+                )
+              : Text(AppLocalizations.of(context)!.contactAction),
         ),
       ),
     );
@@ -293,21 +348,41 @@ class _TextFieldCustom extends StatelessWidget {
   final String _text1, _text2;
   final IconData _icon;
   final bool _multiline;
-  final void Function(String?) _onSave;
+  final TextEditingController controller;
+  final int maxLength;
+  final bool enabled;
+  final TextInputType? keyboardType;
+  final String? Function(String value)? extraValidator;
   final TextStyle _whiteTextStyle = const TextStyle(color: Colors.white);
 
-  const _TextFieldCustom(
-      this._text1, this._text2, this._icon, this._multiline, this._onSave);
+  const _TextFieldCustom({
+    required String hint,
+    required String label,
+    required IconData icon,
+    required this.controller,
+    required this.maxLength,
+    this.enabled = true,
+    bool multiline = false,
+    this.keyboardType,
+    this.extraValidator,
+  })  : _text1 = hint,
+        _text2 = label,
+        _icon = icon,
+        _multiline = multiline;
 
   @override
   Widget build(BuildContext context) {
     final primaryColor = Theme.of(context).primaryColor;
     return Container(
       padding: const EdgeInsets.only(bottom: 35.0),
-      width: 600,
+      constraints: const BoxConstraints(maxWidth: 600),
       child: TextFormField(
+        controller: controller,
+        enabled: enabled,
+        maxLength: maxLength,
         textAlignVertical: TextAlignVertical.center,
-        keyboardType: _multiline ? TextInputType.multiline : TextInputType.text,
+        keyboardType: keyboardType ??
+            (_multiline ? TextInputType.multiline : TextInputType.text),
         maxLines: _multiline ? 5 : 1,
         minLines: _multiline ? 5 : 1,
         decoration: InputDecoration(
@@ -346,14 +421,15 @@ class _TextFieldCustom extends StatelessWidget {
           alignLabelWithHint: true,
           filled: true,
           fillColor: primaryColor.withAlpha(35),
+          counterStyle: const TextStyle(color: Colors.grey),
         ),
         style: _whiteTextStyle,
-        onSaved: _onSave,
         validator: (value) {
-          if (value == null || value.isEmpty) {
+          final text = value?.trim() ?? '';
+          if (text.isEmpty) {
             return AppLocalizations.of(context)!.formEmptyField;
           }
-          return null;
+          return extraValidator?.call(text);
         },
       ),
     );
