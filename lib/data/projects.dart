@@ -75,6 +75,15 @@ final List<ProjectSection> projectSections = [
     iconPath: 'assets/icons/flutter.png',
     name: (l) => l.flutterName,
     projects: [
+      // Liflow: fotos pendientes (assets/photos/flutter/liflow/).
+      Project(
+        title: (l) => l.flutterContent6Title,
+        subtitle: (l) => l.flutterContent6Subtitle,
+        technologies: (l) => l.flutterContent6Tecnologies,
+        links: const [],
+        images: const [],
+        shape: ProjectImageShape.portrait,
+      ),
       Project(
         title: (l) => l.flutterContent5Title,
         subtitle: (l) => l.flutterContent5Subtitle,

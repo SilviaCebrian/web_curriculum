@@ -550,6 +550,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Once the user finishes the game or level, they are shown the results for each scoring value.';
 
   @override
+  String get flutterContent6Title => '· Liflow 2025 - Current';
+
+  @override
+  String get flutterContent6Subtitle =>
+      'Personal project in development: an Android app to organise the day, designed around the needs of ADHD. Users schedule tasks and routines, a full-screen alarm reminds them, and a Live2D avatar keeps them company with a pomodoro timer while they work. Built with a layered clean architecture (domain, application, infrastructure and presentation) and tests.';
+
+  @override
+  String get flutterContent6Tecnologies =>
+      'Riverpod (codegen), Hive, Kotlin (AlarmManager via MethodChannel), Live2D in a WebView, local notifications, speech recognition and text-to-speech.';
+
+  @override
   String get unityName => 'UNITY';
 
   @override

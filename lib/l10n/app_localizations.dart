@@ -1058,6 +1058,24 @@ abstract class AppLocalizations {
   /// **'Una vez el usuario acaba el juego o el nivel, le muestran los resultados para cada valor a puntuar.'**
   String get flutterContent5Image9Description;
 
+  /// No description provided for @flutterContent6Title.
+  ///
+  /// In es, this message translates to:
+  /// **'· Liflow 2025 - Actualidad'**
+  String get flutterContent6Title;
+
+  /// No description provided for @flutterContent6Subtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Proyecto propio en desarrollo: app Android para organizar el día pensada con las necesidades del TDAH. El usuario programa tareas y rutinas, una alarma a pantalla completa le avisa y un avatar Live2D le acompaña con un pomodoro mientras las hace. Diseñada con arquitectura limpia por capas (dominio, aplicación, infraestructura y presentación) y tests.'**
+  String get flutterContent6Subtitle;
+
+  /// No description provided for @flutterContent6Tecnologies.
+  ///
+  /// In es, this message translates to:
+  /// **'Riverpod (codegen), Hive, Kotlin (AlarmManager vía MethodChannel), Live2D en WebView, notificaciones locales, reconocimiento y síntesis de voz.'**
+  String get flutterContent6Tecnologies;
+
   /// No description provided for @unityName.
   ///
   /// In es, this message translates to:
