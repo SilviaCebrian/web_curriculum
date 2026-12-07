@@ -9,6 +9,7 @@ import 'package:curriculum_web/utils/helpers.dart' as helper;
 //https://dashboard.emailjs.com/admin/templates/em0l598
 // Para mandar los _emailForm se utiliza el servicio de emailjs con 200 emails gratis al mes.
 // el template json lo tenemos que poner a la par con la web por ejemplo user_name alli seria {{user_name}} y así
+
 class ContactTab extends StatefulWidget {
   const ContactTab({Key? key}) : super(key: key);
 
@@ -19,11 +20,11 @@ class ContactTab extends StatefulWidget {
 class _ContactTabState extends State<ContactTab> {
   final GlobalKey _key = GlobalKey();
   final ScrollController _scrollController = ScrollController();
-  late String _nameForm, _emailForm, _msgForm;
 
   @override
   Widget build(BuildContext context) {
-    bool isScreenWide = MediaQuery.of(context).size.width >= 1500;
+    final Size size = MediaQuery.sizeOf(context);
+    final bool isScreenWide = size.width >= 1500;
     return LayoutBuilder(
       builder: (p0, p1) {
         return SingleChildScrollView(
@@ -33,67 +34,137 @@ class _ContactTabState extends State<ContactTab> {
               margin: EdgeInsets.only(top: isScreenWide ? 150 : 50),
               child: Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: MediaQuery.of(context).size.width * 0.05,
+                  horizontal: size.width * 0.05,
                 ),
                 child: Flex(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     direction: isScreenWide ? Axis.horizontal : Axis.vertical,
-                    children: [
-                      aboutContentLeft(isScreenWide),
-                      aboutContentRight(isScreenWide),
+                    children: const [
+                      _AboutContentLeft(),
+                      _AboutContentRight()
                     ]),
               )),
         );
       },
     );
   }
+}
 
-  Widget aboutContentLeft(bool isScreenWide) {
-    return _content(
-        isScreenWide,
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisAlignment: MainAxisAlignment.start,
+class _ContentBase extends StatelessWidget {
+  final Widget _child;
+  const _ContentBase(this._child);
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isScreenWide = MediaQuery.sizeOf(context).width >= 1500;
+    return Container(
+      padding: EdgeInsets.only(left: 50, right: 50, top: isScreenWide ? 0 : 50),
+      width: MediaQuery.sizeOf(context).width / (isScreenWide ? 3 : 1),
+      child: _child,
+    );
+  }
+}
+
+class _AboutContentLeft extends StatelessWidget {
+  const _AboutContentLeft();
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isScreenWide = MediaQuery.sizeOf(context).width >= 1500;
+    return _ContentBase(Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        Text(
+          AppLocalizations.of(context)!.contactText,
+          style: const TextStyle(
+              color: Colors.white, fontFamily: 'Dangrek', fontSize: 32),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 25.0),
+          child: Text(
+            AppLocalizations.of(context)!.contactText2,
+            style: const TextStyle(
+                color: Colors.grey, fontFamily: 'Questrial', fontSize: 20),
+          ),
+        ),
+        SizedBox(
+          height: MediaQuery.of(context).size.height / 2,
+          child: Padding(
+            padding: EdgeInsets.only(left: 8.0, bottom: isScreenWide ? 50 : 0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                _ContactType(
+                    text: 'Telegram',
+                    icon: FontAwesomeIcons.telegram,
+                    actionClick: () => helper.telegram()),
+                _ContactType(
+                    text: 'X',
+                    icon: FontAwesomeIcons.xTwitter,
+                    actionClick: () => helper.twitter()),
+                _ContactType(
+                    text: 'E-mail',
+                    icon: Icons.email,
+                    actionClick: () => helper.mailTo()),
+              ],
+            ),
+          ),
+        ),
+      ],
+    ));
+  }
+}
+
+class _ContactType extends StatelessWidget {
+  final String text;
+  final IconData icon;
+  final void Function() actionClick;
+  const _ContactType(
+      {required this.text, required this.icon, required this.actionClick});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+        onTap: () => actionClick(),
+        child: Row(
           children: [
-            Text(
-              AppLocalizations.of(context)!.contactText,
-              style: const TextStyle(
-                  color: Colors.white, fontFamily: 'Dangrek', fontSize: 32),
-            ),
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 25.0),
-              child: Text(
-                AppLocalizations.of(context)!.contactText2,
-                style: const TextStyle(
-                    color: Colors.grey, fontFamily: 'Questrial', fontSize: 20),
+              padding: const EdgeInsets.only(right: 15.0),
+              child: Icon(
+                icon,
+                size: 35,
+                color: Colors.white,
               ),
             ),
-            SizedBox(
-              height: MediaQuery.of(context).size.height / 2,
-              child: Padding(
-                padding:
-                    EdgeInsets.only(left: 8.0, bottom: isScreenWide ? 50 : 0),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    _contactType('Telegram', FontAwesomeIcons.telegram,
-                        () => helper.telegram()),
-                    _contactType('X', FontAwesomeIcons.xTwitter,
-                        () => helper.twitter()),
-                    _contactType('E-mail', Icons.email, () => helper.mailTo()),
-                  ],
-                ),
-              ),
+            Text(
+              text,
+              style: TextStyle(
+                  decoration: TextDecoration.underline,
+                  color: Theme.of(context).primaryColor.withRed(250),
+                  fontFamily: 'Questrial',
+                  fontSize: 18),
             ),
           ],
         ));
   }
+}
 
-  Widget aboutContentRight(bool _isScreenWide) {
-    final _formKey = GlobalKey<FormState>();
-    return _content(
-      _isScreenWide,
+class _AboutContentRight extends StatefulWidget {
+  const _AboutContentRight();
+
+  @override
+  State<_AboutContentRight> createState() => _AboutContentRightState();
+}
+
+class _AboutContentRightState extends State<_AboutContentRight> {
+  late String _nameForm, _emailForm, _msgForm;
+
+  @override
+  Widget build(BuildContext context) {
+    final formKey = GlobalKey<FormState>();
+    return _ContentBase(
       Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -103,16 +174,15 @@ class _ContactTabState extends State<ContactTab> {
               style: const TextStyle(
                   color: Colors.white, fontFamily: 'Dangrek', fontSize: 32)),
           Form(
-            key: _formKey,
+            key: formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              // mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Stack(
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(top: 100.0),
-                      child: _textFieldCustom(
+                      child: _TextFieldCustom(
                           AppLocalizations.of(context)!.askName,
                           AppLocalizations.of(context)!.nameText +
                               AppLocalizations.of(context)!.symbolText,
@@ -134,7 +204,7 @@ class _ContactTabState extends State<ContactTab> {
                     ),
                   ],
                 ),
-                _textFieldCustom(
+                _TextFieldCustom(
                   AppLocalizations.of(context)!.askEmail,
                   AppLocalizations.of(context)!.emailText +
                       AppLocalizations.of(context)!.symbolText,
@@ -145,14 +215,14 @@ class _ContactTabState extends State<ContactTab> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    _textFieldCustom(
+                    _TextFieldCustom(
                         AppLocalizations.of(context)!.messageText,
                         AppLocalizations.of(context)!.messageText +
                             AppLocalizations.of(context)!.symbolText,
                         Icons.text_fields,
                         true,
                         ((p0) => _msgForm = p0!)),
-                    _buttonForm(_formKey)
+                    _ButtonForm(formKey, _nameForm, _emailForm, _msgForm)
                   ],
                 )
               ],
@@ -162,44 +232,15 @@ class _ContactTabState extends State<ContactTab> {
       ),
     );
   }
+}
 
-  Widget _content(bool _isScreenWide, Widget _child) {
-    return Container(
-      padding:
-          EdgeInsets.only(left: 50, right: 50, top: _isScreenWide ? 0 : 50),
-      width: MediaQuery.of(context).size.width / (_isScreenWide ? 3 : 1),
-      // height: _isScreenWide ? 700 : 600,
-      child: _child,
-    );
-  }
+class _ButtonForm extends StatelessWidget {
+  final GlobalKey<FormState> formKey;
+  final String nameForm, emailForm, msgForm;
+  const _ButtonForm(this.formKey, this.nameForm, this.emailForm, this.msgForm);
 
-  Widget _contactType(
-      String _text, IconData _icon, void Function() _actionClick) {
-    return InkWell(
-        onTap: () => _actionClick(),
-        child: Row(
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(right: 15.0),
-              child: Icon(
-                _icon,
-                size: 35,
-                color: Colors.white,
-              ),
-            ),
-            Text(
-              _text,
-              style: TextStyle(
-                  decoration: TextDecoration.underline,
-                  color: Theme.of(context).primaryColor.withRed(250),
-                  fontFamily: 'Questrial',
-                  fontSize: 18),
-            ),
-          ],
-        ));
-  }
-
-  Widget _buttonForm(GlobalKey<FormState> _formKey) {
+  @override
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: ElevatedButton(
@@ -207,35 +248,36 @@ class _ContactTabState extends State<ContactTab> {
             backgroundColor:
                 MaterialStatePropertyAll(Theme.of(context).primaryColor)),
         onPressed: () async {
-          if (_formKey.currentState!.validate()) {
-            _formKey.currentState?.save();
+          if (formKey.currentState!.validate()) {
+            formKey.currentState?.save();
             //values same than template in website -> see top
             Map<String, dynamic> templateParams = {
-              'user_name': _nameForm,
-              'user_email': _emailForm,
-              'message': _msgForm
+              'user_name': nameForm,
+              'user_email': emailForm,
+              'message': msgForm
             };
             try {
-              await emailjs.send(
-                dotenv.get('EMAILJS_SERVICE_KEY'),
-                dotenv.get('EMAILJS_TEMPLATE_KEY'),
-                templateParams,
-                emailjs.Options(
-                  publicKey: dotenv.get('EMAILJS_PUBLIC_KEY'),
-                  privateKey: dotenv.get('EMAILJS_PRIVATE_KEY'),
-                ),
-              );
-              print('Email sended.');
+              await emailjs
+                  .send(
+                    dotenv.get('EMAILJS_SERVICE_KEY'),
+                    dotenv.get('EMAILJS_TEMPLATE_KEY'),
+                    templateParams,
+                    emailjs.Options(
+                      publicKey: dotenv.get('EMAILJS_PUBLIC_KEY'),
+                      privateKey: dotenv.get('EMAILJS_PRIVATE_KEY'),
+                    ),
+                  )
+                  .then((value) => ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                            content: Text(
+                          AppLocalizations.of(context)!.emailSended,
+                          style: const TextStyle(color: Colors.white),
+                        )),
+                      ));
+              // print('Email sended.');
             } catch (error) {
               print(error.toString());
             }
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                  content: Text(
-                AppLocalizations.of(context)!.emailSended,
-                style: const TextStyle(color: Colors.white),
-              )),
-            );
           }
         },
         child: Padding(
@@ -245,10 +287,21 @@ class _ContactTabState extends State<ContactTab> {
       ),
     );
   }
+}
 
-  Widget _textFieldCustom(String _text1, String _text2, IconData _icon,
-      bool _multiline, void Function(String?) _onSave) {
-    TextStyle _whiteStyle = const TextStyle(color: Colors.white);
+class _TextFieldCustom extends StatelessWidget {
+  final String _text1, _text2;
+  final IconData _icon;
+  final bool _multiline;
+  final void Function(String?) _onSave;
+  final TextStyle _whiteTextStyle = const TextStyle(color: Colors.white);
+
+  const _TextFieldCustom(
+      this._text1, this._text2, this._icon, this._multiline, this._onSave);
+
+  @override
+  Widget build(BuildContext context) {
+    final primaryColor = Theme.of(context).primaryColor;
     return Container(
       padding: const EdgeInsets.only(bottom: 35.0),
       width: 600,
@@ -285,16 +338,16 @@ class _ContactTabState extends State<ContactTab> {
                   _icon,
                   color: Colors.white,
                 ),
-          hoverColor: Theme.of(context).primaryColor.withAlpha(50),
+          hoverColor: primaryColor.withAlpha(50),
           hintText: _text1,
-          hintStyle: _whiteStyle,
+          hintStyle: _whiteTextStyle,
           labelText: _text2,
-          labelStyle: _whiteStyle,
+          labelStyle: _whiteTextStyle,
           alignLabelWithHint: true,
           filled: true,
-          fillColor: Theme.of(context).primaryColor.withAlpha(35),
+          fillColor: primaryColor.withAlpha(35),
         ),
-        style: _whiteStyle,
+        style: _whiteTextStyle,
         onSaved: _onSave,
         validator: (value) {
           if (value == null || value.isEmpty) {

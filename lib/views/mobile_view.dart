@@ -16,9 +16,10 @@ class MobileView extends BaseView {
 
   @override
   Widget build(BuildContext context) {
-    return contentView(
-        context,
-        IconButton(
+    return ContentViewWidget(
+        controller: controller,
+        tabs: tabs,
+        widgetChild: IconButton(
             padding: EdgeInsets.zero,
             splashColor: Colors.transparent,
             highlightColor: Colors.transparent,
@@ -28,6 +29,6 @@ class MobileView extends BaseView {
               size: 30,
             ),
             color: Colors.white),
-        width);
+        screenRef: width);
   }
 }

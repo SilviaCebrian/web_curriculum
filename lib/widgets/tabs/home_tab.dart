@@ -1,6 +1,6 @@
 import 'package:curriculum_web/theme/my_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:curriculum_web/widgets/Custom/animated_list.dart';
+import 'package:curriculum_web/widgets/custom/animated_list.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HomeTab extends StatefulWidget {
@@ -47,14 +47,18 @@ class _HomeTabState extends State<HomeTab> {
     );
   }
 
-  List<Widget> _content(double _fontSize1, _fontSize2) {
+  List<Widget> _content(double fontSize1, fontSize2) {
     return [
       Expanded(
         flex: 2,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
-          children: [_me(), _title(_fontSize1, 20), _subtitle(_fontSize2, 20)],
+          children: [
+            const _Me(),
+            _Title(fontSize: fontSize1),
+            _SubTitle(fontSize: fontSize2)
+          ],
         ),
       ),
       Flexible(
@@ -63,13 +67,13 @@ class _HomeTabState extends State<HomeTab> {
         child: AnimatedCustomList(
           fromTop: true,
           items: [
-            _textItem(AppLocalizations.of(context)!.knowledgeText),
-            _textItem(AppLocalizations.of(context)!.knowledge_1),
-            _textItem(AppLocalizations.of(context)!.knowledge_2),
-            _textItem(AppLocalizations.of(context)!.knowledge_3),
-            _textItem(AppLocalizations.of(context)!.knowledge_4),
-            _textItem(AppLocalizations.of(context)!.knowledge_5),
-            _textItem(AppLocalizations.of(context)!.knowledge_6),
+            _TextItem(text: AppLocalizations.of(context)!.knowledgeText),
+            _TextItem(text: AppLocalizations.of(context)!.knowledge_1),
+            _TextItem(text: AppLocalizations.of(context)!.knowledge_2),
+            _TextItem(text: AppLocalizations.of(context)!.knowledge_3),
+            _TextItem(text: AppLocalizations.of(context)!.knowledge_4),
+            _TextItem(text: AppLocalizations.of(context)!.knowledge_5),
+            _TextItem(text: AppLocalizations.of(context)!.knowledge_6),
           ],
           padding: const EdgeInsets.symmetric(horizontal: 36.0, vertical: 16),
           initialDelay: 250,
@@ -79,8 +83,39 @@ class _HomeTabState extends State<HomeTab> {
       ),
     ];
   }
+}
 
-  Widget _me() {
+class _TextItem extends StatelessWidget {
+  final String text;
+  const _TextItem({required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(text,
+        style: const TextStyle(
+            color: Colors.white,
+            fontFamily: 'Boogaloo',
+            fontSize: 38,
+            shadows: [
+              Shadow(
+                blurRadius: 1,
+                color: Color.fromARGB(255, 0, 0, 0),
+                offset: Offset(3.0, 2.0),
+              ),
+              Shadow(
+                blurRadius: 1,
+                color: Color(0xFF9E62B9),
+                offset: Offset(1.0, 1.0),
+              ),
+            ]));
+  }
+}
+
+class _Me extends StatelessWidget {
+  const _Me();
+
+  @override
+  Widget build(BuildContext context) {
     return Center(
         child: Container(
       // margin: const EdgeInsets.only(bottom: 60, top: 30),
@@ -119,8 +154,14 @@ class _HomeTabState extends State<HomeTab> {
       ),
     ));
   }
+}
 
-  Widget _title(double _fontSize, double _padding) {
+class _Title extends StatelessWidget {
+  final double fontSize;
+  const _Title({required this.fontSize});
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
       padding:
           const EdgeInsets.only(bottom: 20.0, left: 20, right: 20, top: 40),
@@ -129,7 +170,7 @@ class _HomeTabState extends State<HomeTab> {
           style: TextStyle(
               color: Colors.white,
               fontFamily: 'Questrial',
-              fontSize: _fontSize,
+              fontSize: fontSize,
               shadows: const [
                 Shadow(
                   blurRadius: 1,
@@ -144,8 +185,14 @@ class _HomeTabState extends State<HomeTab> {
               ])),
     );
   }
+}
 
-  Widget _subtitle(int _fontSize, double _padding) {
+class _SubTitle extends StatelessWidget {
+  final int fontSize;
+  const _SubTitle({required this.fontSize});
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 30.0),
       child: Text(AppLocalizations.of(context)!.homeTabSubtitle,
@@ -157,25 +204,5 @@ class _HomeTabState extends State<HomeTab> {
               fontWeight: FontWeight.bold,
               fontSize: 20)),
     );
-  }
-
-  Widget _textItem(String _text) {
-    return Text(_text,
-        style: const TextStyle(
-            color: Colors.white,
-            fontFamily: 'Boogaloo',
-            fontSize: 38,
-            shadows: [
-              Shadow(
-                blurRadius: 1,
-                color: Color.fromARGB(255, 0, 0, 0),
-                offset: Offset(3.0, 2.0),
-              ),
-              Shadow(
-                blurRadius: 1,
-                color: Color(0xFF9E62B9),
-                offset: Offset(1.0, 1.0),
-              ),
-            ]));
   }
 }

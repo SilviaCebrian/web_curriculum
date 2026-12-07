@@ -8,6 +8,5 @@ final myTheme = ThemeData.dark().copyWith(
     //  colorScheme: const ColorScheme.light(background: Color(0xFF161616)),
     textSelectionTheme: TextSelectionThemeData(
       cursorColor: Colors.white,
-      //  selectionColor: Colors.green,
       selectionHandleColor: Colors.deepPurple[300],
     ));

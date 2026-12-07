@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../Custom/animated_list.dart';
+import '../custom/animated_list.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AboutMeTab extends StatefulWidget {
@@ -10,13 +10,14 @@ class AboutMeTab extends StatefulWidget {
 }
 
 class _AboutMeTabState extends State<AboutMeTab> {
-  final double _knowledgeWidgetHeight = 260;
   final GlobalKey _key = GlobalKey();
   final ScrollController _scrollController = ScrollController();
+  
   bool toBottom = true;
+ 
   @override
   Widget build(BuildContext context) {
-    bool isScreenWide = MediaQuery.of(context).size.width >= 1500;
+    final bool isScreenWide = MediaQuery.sizeOf(context).width >= 1500;
     return LayoutBuilder(
       builder: (p0, p1) {
         return Stack(
@@ -34,18 +35,18 @@ class _AboutMeTabState extends State<AboutMeTab> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           direction: Axis.vertical,
                           children: [
-                            Row(
+                            const Row(
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                aboutContentLeft(),
-                                aboutContentRight(isScreenWide)
+                                _AboutContentLeft(),
+                                _AboutContentRight(),
                               ],
                             ),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                _moreThings(isScreenWide),
+                                _MoreThingsWidget(isScreenWide),
                               ],
                             )
                           ],
@@ -59,9 +60,9 @@ class _AboutMeTabState extends State<AboutMeTab> {
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               direction: Axis.vertical,
                               children: [
-                                aboutContentLeft(),
-                                aboutContentRight(isScreenWide),
-                                _moreThings(isScreenWide),
+                                const _AboutContentLeft(),
+                                const _AboutContentRight(),
+                                _MoreThingsWidget(isScreenWide),
                               ]),
                         ),
                 ),
@@ -89,18 +90,24 @@ class _AboutMeTabState extends State<AboutMeTab> {
       },
     );
   }
+}
 
-  Widget aboutContentLeft() {
+class _AboutContentLeft extends StatelessWidget {
+  const _AboutContentLeft();
+
+  @override
+  Widget build(BuildContext context) {
     bool isScreenWide = MediaQuery.of(context).size.width >= 500;
+    final primarycolor = Theme.of(context).primaryColor;
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 80),
       width: 450,
       height: 500,
       decoration: BoxDecoration(
           border: Border(
-        top: BorderSide(width: 1.5, color: Theme.of(context).primaryColor),
-        left: BorderSide(width: 1.5, color: Theme.of(context).primaryColor),
-        bottom: BorderSide(width: 1.5, color: Theme.of(context).primaryColor),
+        top: BorderSide(width: 1.5, color: primarycolor),
+        left: BorderSide(width: 1.5, color: primarycolor),
+        bottom: BorderSide(width: 1.5, color: primarycolor),
       )),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 10),
@@ -114,7 +121,7 @@ class _AboutMeTabState extends State<AboutMeTab> {
               alignment: Alignment.centerLeft,
               child: RichText(
                 text: TextSpan(
-                  text: getYearsWorking(),
+                  text: _getYearsWorking(),
                   style: const TextStyle(
                       height: 1,
                       color: Colors.white,
@@ -124,7 +131,7 @@ class _AboutMeTabState extends State<AboutMeTab> {
                     TextSpan(
                         text: '.',
                         style: TextStyle(
-                            color: Theme.of(context).primaryColor,
+                            color: primarycolor,
                             fontFamily: 'Dangrek',
                             fontSize: 150)),
                   ],
@@ -162,13 +169,18 @@ class _AboutMeTabState extends State<AboutMeTab> {
     );
   }
 
-  String getYearsWorking() {
+  String _getYearsWorking() {
     final int currentYear = DateTime.now().year;
     const int startYear = 2018;
     return (currentYear - startYear).toString();
   }
+}
 
-  Widget aboutContentRight(bool _isScreenWide) {
+class _AboutContentRight extends StatelessWidget {
+  const _AboutContentRight();
+
+  @override
+  Widget build(BuildContext context) {
     return SizedBox(
       width: 500,
       height: 550,
@@ -200,24 +212,27 @@ class _AboutMeTabState extends State<AboutMeTab> {
             child: AnimatedCustomList(
               fromTop: true,
               items: [
-                _curriculumEntry(
-                    AppLocalizations.of(context)!.experienceEntry2Title,
-                    _listOfThings([
+                _CurriculumEntryWidget(
+                    context: context,
+                    text1: AppLocalizations.of(context)!.experienceEntry2Title,
+                    list: [
                       AppLocalizations.of(context)!.experienceEntry2Example1,
                       AppLocalizations.of(context)!.experienceEntry2Example2,
-                    ])),
-                _curriculumEntry(
-                    AppLocalizations.of(context)!.experienceEntry1Title,
-                    _listOfThings([
+                    ]),
+                _CurriculumEntryWidget(
+                    context: context,
+                    text1: AppLocalizations.of(context)!.experienceEntry1Title,
+                    list: [
                       AppLocalizations.of(context)!.experienceEntry1Example1,
                       AppLocalizations.of(context)!.experienceEntry1Example2,
                       AppLocalizations.of(context)!.experienceEntry1Example3,
-                    ])),
-                _curriculumEntry(
-                    AppLocalizations.of(context)!.experienceEntry3Title,
-                    _listOfThings([
+                    ]),
+                _CurriculumEntryWidget(
+                    context: context,
+                    text1: AppLocalizations.of(context)!.experienceEntry3Title,
+                    list: [
                       AppLocalizations.of(context)!.experienceEntry3Example1,
-                    ])),
+                    ]),
               ],
               padding:
                   const EdgeInsets.symmetric(horizontal: 5.0, vertical: 15),
@@ -230,15 +245,29 @@ class _AboutMeTabState extends State<AboutMeTab> {
       ),
     );
   }
+}
 
-  Widget _curriculumEntry(String _text1, Widget _list) {
+class _CurriculumEntryWidget extends StatelessWidget {
+  const _CurriculumEntryWidget({
+    Key? key,
+    required this.context,
+    required this.text1,
+    required this.list,
+  }) : super(key: key);
+
+  final BuildContext context;
+  final String text1;
+  final List<String> list;
+
+  @override
+  Widget build(BuildContext context) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: 15.0),
-          child: Text(_text1,
+          child: Text(text1,
               style: TextStyle(
                   color: Theme.of(context).primaryColor,
                   fontFamily: 'Boogaloo',
@@ -246,31 +275,34 @@ class _AboutMeTabState extends State<AboutMeTab> {
         ),
         Padding(
           padding: const EdgeInsets.only(left: 8.0),
-          child: _list,
+          child: ListView(
+            shrinkWrap: true,
+            children: list
+                .map((item) => Padding(
+                      padding: const EdgeInsets.only(bottom: 10.0, left: 10),
+                      child: Text(item,
+                          style: const TextStyle(
+                              color: Color.fromARGB(255, 255, 255, 255),
+                              fontFamily: 'Questrial',
+                              fontSize: 18)),
+                    ))
+                .toList(),
+            // children: listItems,
+          ),
         )
       ],
     );
   }
+}
 
-  Widget _listOfThings(List<String> _list) {
-    final listItems = <Widget>[];
-    for (var i = 0; i < _list.length; i++) {
-      listItems.add(Padding(
-        padding: const EdgeInsets.only(bottom: 10.0, left: 10),
-        child: Text(_list[i],
-            style: const TextStyle(
-                color: Color.fromARGB(255, 255, 255, 255),
-                fontFamily: 'Questrial',
-                fontSize: 18)),
-      ));
-    }
-    return ListView(
-      shrinkWrap: true,
-      children: listItems,
-    );
-  }
+class _MoreThingsWidget extends StatelessWidget {
+  final bool _isScreenWide;
+  final double _knowledgeWidgetHeight = 260;
 
-  Widget _moreThings(bool _isScreenWide) {
+  const _MoreThingsWidget(this._isScreenWide);
+
+  @override
+  Widget build(BuildContext context) {
     return Flex(
       mainAxisAlignment: MainAxisAlignment.start,
       direction: Axis.vertical,
@@ -278,27 +310,36 @@ class _AboutMeTabState extends State<AboutMeTab> {
         AnimatedCustomList(
           fromTop: false,
           items: [
-            _knowledgeWidget(
-                "assets/icons/code.png",
-                AppLocalizations.of(context)!.otherKnowledge2Title,
-                AppLocalizations.of(context)!.otherKnowledge2Description),
-            _knowledgeWidget(
-                "assets/icons/herramienta.png",
-                AppLocalizations.of(context)!.otherKnowledge3Title,
-                AppLocalizations.of(context)!.otherKnowledge3Description),
-            _knowledgeWidget(
-                //Firebase auth, messagin, storage, distribution, analitics
-                "assets/icons/firebase.png",
-                AppLocalizations.of(context)!.otherKnowledge15Title,
-                AppLocalizations.of(context)!.otherKnowledge15Description),
-            _knowledgeWidget(
-                "assets/icons/bd.png",
-                AppLocalizations.of(context)!.otherKnowledge4Title,
-                AppLocalizations.of(context)!.otherKnowledge4Description),
-            _knowledgeWidget(
-                "assets/icons/seo.png",
-                AppLocalizations.of(context)!.otherKnowledge5Title,
-                AppLocalizations.of(context)!.otherKnowledge5Description),
+            _KnowledgeItemWidget(
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/code.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge2Title,
+                text2:
+                    AppLocalizations.of(context)!.otherKnowledge2Description),
+            _KnowledgeItemWidget(
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/herramienta.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge3Title,
+                text2:
+                    AppLocalizations.of(context)!.otherKnowledge3Description),
+            _KnowledgeItemWidget(
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/firebase.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge15Title,
+                text2:
+                    AppLocalizations.of(context)!.otherKnowledge15Description),
+            _KnowledgeItemWidget(
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/bd.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge4Title,
+                text2:
+                    AppLocalizations.of(context)!.otherKnowledge4Description),
+            _KnowledgeItemWidget(
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/seo.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge5Title,
+                text2:
+                    AppLocalizations.of(context)!.otherKnowledge5Description),
           ],
           padding: EdgeInsets.zero,
           initialDelay: 1700,
@@ -310,30 +351,36 @@ class _AboutMeTabState extends State<AboutMeTab> {
           child: AnimatedCustomList(
             fromTop: false,
             items: [
-              _knowledgeWidget(
-                  //Sistema de versiones version control systems,
-                  "assets/icons/version_control_2.png",
-                  AppLocalizations.of(context)!.otherKnowledge11Title,
-                  AppLocalizations.of(context)!.otherKnowledge11Description),
-              _knowledgeWidget(
-                  //UI/UX - Figma
-                  "assets/icons/ux_ui.png",
-                  AppLocalizations.of(context)!.otherKnowledge12Title,
-                  AppLocalizations.of(context)!.otherKnowledge12Description),
-              _knowledgeWidget(
-                  //Clean architecture y Patrones -> de diseño(Singleton, Factor) o de arquitectura MVC/MVVM design patterns
-                  "assets/icons/architecture_patterns.png",
-                  AppLocalizations.of(context)!.otherKnowledge13Title,
-                  AppLocalizations.of(context)!.otherKnowledge13Description),
-              _knowledgeWidget(
-                  //Herramientas de gestion : Jira
-                  "assets/icons/gestion.png",
-                  AppLocalizations.of(context)!.otherKnowledge14Title,
-                  AppLocalizations.of(context)!.otherKnowledge14Description),
-              _knowledgeWidget(
-                  "assets/icons/traducir.png",
-                  AppLocalizations.of(context)!.otherKnowledge1Title,
-                  AppLocalizations.of(context)!.otherKnowledge1Description),
+              _KnowledgeItemWidget(
+                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                  iconRoute: "assets/icons/version_control_2.png",
+                  text1: AppLocalizations.of(context)!.otherKnowledge11Title,
+                  text2: AppLocalizations.of(context)!
+                      .otherKnowledge11Description),
+              _KnowledgeItemWidget(
+                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                  iconRoute: "assets/icons/ux_ui.png",
+                  text1: AppLocalizations.of(context)!.otherKnowledge12Title,
+                  text2: AppLocalizations.of(context)!
+                      .otherKnowledge12Description),
+              _KnowledgeItemWidget(
+                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                  iconRoute: "assets/icons/architecture_patterns.png",
+                  text1: AppLocalizations.of(context)!.otherKnowledge13Title,
+                  text2: AppLocalizations.of(context)!
+                      .otherKnowledge13Description),
+              _KnowledgeItemWidget(
+                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                  iconRoute: "assets/icons/gestion.png",
+                  text1: AppLocalizations.of(context)!.otherKnowledge14Title,
+                  text2: AppLocalizations.of(context)!
+                      .otherKnowledge14Description),
+              _KnowledgeItemWidget(
+                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                  iconRoute: "assets/icons/traducir.png",
+                  text1: AppLocalizations.of(context)!.otherKnowledge1Title,
+                  text2:
+                      AppLocalizations.of(context)!.otherKnowledge1Description),
             ],
             padding: _isScreenWide ? EdgeInsets.zero : EdgeInsets.zero,
             initialDelay: 1600,
@@ -346,26 +393,36 @@ class _AboutMeTabState extends State<AboutMeTab> {
           child: AnimatedCustomList(
             fromTop: false,
             items: [
-              _knowledgeWidget(
-                  "assets/icons/ar.png",
-                  AppLocalizations.of(context)!.otherKnowledge6Title,
-                  AppLocalizations.of(context)!.otherKnowledge6Description),
-              _knowledgeWidget(
-                  "assets/icons/ai.png",
-                  AppLocalizations.of(context)!.otherKnowledge7Title,
-                  AppLocalizations.of(context)!.otherKnowledge7Description),
-              _knowledgeWidget(
-                  "assets/icons/blockchain.png",
-                  AppLocalizations.of(context)!.otherKnowledge8Title,
-                  AppLocalizations.of(context)!.otherKnowledge8Description),
-              _knowledgeWidget(
-                  "assets/icons/design.png",
-                  AppLocalizations.of(context)!.otherKnowledge9Title,
-                  AppLocalizations.of(context)!.otherKnowledge9Description),
-              _knowledgeWidget(
-                  "assets/icons/robot.png",
-                  AppLocalizations.of(context)!.otherKnowledge10Title,
-                  AppLocalizations.of(context)!.otherKnowledge10Description),
+              _KnowledgeItemWidget(
+                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                  iconRoute: "assets/icons/ar.png",
+                  text1: AppLocalizations.of(context)!.otherKnowledge6Title,
+                  text2:
+                      AppLocalizations.of(context)!.otherKnowledge6Description),
+              _KnowledgeItemWidget(
+                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                  iconRoute: "assets/icons/ai.png",
+                  text1: AppLocalizations.of(context)!.otherKnowledge7Title,
+                  text2:
+                      AppLocalizations.of(context)!.otherKnowledge7Description),
+              _KnowledgeItemWidget(
+                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                  iconRoute: "assets/icons/blockchain.png",
+                  text1: AppLocalizations.of(context)!.otherKnowledge8Title,
+                  text2:
+                      AppLocalizations.of(context)!.otherKnowledge8Description),
+              _KnowledgeItemWidget(
+                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                  iconRoute: "assets/icons/design.png",
+                  text1: AppLocalizations.of(context)!.otherKnowledge9Title,
+                  text2:
+                      AppLocalizations.of(context)!.otherKnowledge9Description),
+              _KnowledgeItemWidget(
+                  knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                  iconRoute: "assets/icons/robot.png",
+                  text1: AppLocalizations.of(context)!.otherKnowledge10Title,
+                  text2: AppLocalizations.of(context)!
+                      .otherKnowledge10Description),
             ],
             padding: _isScreenWide ? EdgeInsets.zero : EdgeInsets.zero,
             initialDelay: 1600,
@@ -376,16 +433,26 @@ class _AboutMeTabState extends State<AboutMeTab> {
       ],
     );
   }
+}
 
-  Widget _knowledgeWidget(
-    String _iconRoute,
-    String _text1,
-    String _text2,
-  ) {
-    bool isScreenWide = MediaQuery.of(context).size.width >= 1500;
+class _KnowledgeItemWidget extends StatelessWidget {
+  final double knowledgeWidgetHeight;
+  final String iconRoute;
+  final String text1;
+  final String text2;
+
+  const _KnowledgeItemWidget({
+    required this.knowledgeWidgetHeight,
+    required this.iconRoute,
+    required this.text1,
+    required this.text2,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isScreenWide = MediaQuery.of(context).size.width >= 1500;
     return Container(
-      // color: Colors.purple,
-      height: isScreenWide ? 0 : _knowledgeWidgetHeight,
+      height: isScreenWide ? 0 : knowledgeWidgetHeight,
       alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 50),
       margin: EdgeInsets.zero,
@@ -398,17 +465,16 @@ class _AboutMeTabState extends State<AboutMeTab> {
           children: [
             Container(
               alignment: Alignment.bottomCenter,
-              // color: Colors.black,
               child: Image(
                 fit: BoxFit.fill,
-                image: AssetImage(_iconRoute),
+                image: AssetImage(iconRoute),
                 width: 50,
                 height: 50,
               ),
             ),
             Padding(
               padding: const EdgeInsets.only(top: 8.0),
-              child: Text(_text1,
+              child: Text(text1,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                       color: Theme.of(context).primaryColor,
@@ -417,7 +483,7 @@ class _AboutMeTabState extends State<AboutMeTab> {
                       fontWeight: FontWeight.bold)),
             ),
             Text(
-              _text2,
+              text2,
               textAlign: TextAlign.center,
               style: const TextStyle(
                   color: Color.fromARGB(255, 255, 255, 255),

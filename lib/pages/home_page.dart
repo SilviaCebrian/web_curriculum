@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:curriculum_web/widgets/Header/custom_drawer.dart';
-import 'package:curriculum_web/widgets/Header/custom_tab.dart';
+import 'package:curriculum_web/widgets/header/custom_drawer.dart';
+import 'package:curriculum_web/widgets/header/custom_tab.dart';
 import '../views/base_view.dart';
 import '../views/desktop_view.dart';
 import '../views/mobile_view.dart';
-import '../widgets/Tabs/home_tab.dart';
-import '../widgets/Tabs/about_me_tab.dart';
-import '../widgets/Tabs/proyects_tab.dart';
-import '../widgets/Tabs/contact_tab.dart';
+import '../widgets/tabs/home_tab.dart';
+import '../widgets/tabs/about_me_tab.dart';
+import '../widgets/tabs/projects_tab.dart';
+import '../widgets/tabs/contact_tab.dart';
 import 'package:curriculum_web/utils/helpers.dart' as helper;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -55,8 +55,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     tabController.addListener(() {
       if (tabController.animation!.isCompleted) {
         currentView = tabController.index;
-        // Your code goes here.
-        // To get index of current tab use tabController.index
       }
     });
   }
@@ -69,11 +67,15 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    
     if (currentView >= 0) tabController.animateTo(currentView);
-    screenHeight = MediaQuery.of(context).size.height;
-    screenWidth = MediaQuery.of(context).size.width;
+
+    final size = MediaQuery.sizeOf(context);
+    screenHeight = size.height;
+    screenWidth = size.width;
     topPadding = screenHeight * 0.01;
     bottomPadding = screenHeight * 0.01;
+
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
@@ -121,6 +123,9 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 }
 
 class SideLayout extends StatelessWidget {
+  final String linkedinPath = 'assets/icons/linkedin.png';
+  final String githubPath = 'assets/icons/github.png';
+
   const SideLayout({Key? key}) : super(key: key);
 
   @override
@@ -128,29 +133,29 @@ class SideLayout extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(15),
       color: Theme.of(context).primaryColor.withAlpha(50),
-      child: const Column(
+      child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
-        children: <Widget>[
-          SizedBox(height: 50),
-          ButtonLeftPanel(
-              asyncFunc: helper.linkedin, url: 'assets/icons/linkedin.png'),
-          SizedBox(
-            height: 50,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 50.0),
+            child:
+                _ButtonLeftPanel(asyncFunc: helper.linkedin, url: linkedinPath),
           ),
-          ButtonLeftPanel(
-              asyncFunc: helper.github, url: 'assets/icons/github.png'),
+          _ButtonLeftPanel(asyncFunc: helper.github, url: githubPath),
         ],
       ),
     );
   }
 }
 
-class ButtonLeftPanel extends StatelessWidget {
-  const ButtonLeftPanel({Key? key, required this.asyncFunc, required this.url})
-      : super(key: key);
+class _ButtonLeftPanel extends StatelessWidget {
   final void Function() asyncFunc;
   final String url;
+
+  const _ButtonLeftPanel({Key? key, required this.asyncFunc, required this.url})
+      : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return InkWell(

@@ -12,6 +12,7 @@ class CloseButtonAnimated extends StatefulWidget {
   final Function onPressed;
   final Color color;
   @override
+  // ignore: library_private_types_in_public_api
   _CloseButtonAnimatedState createState() => _CloseButtonAnimatedState();
 }
 

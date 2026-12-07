@@ -2,7 +2,7 @@
 
 library full_screen_image_null_safe;
 
-import 'package:curriculum_web/widgets/Custom/close_button_animated.dart';
+import 'package:curriculum_web/widgets/custom/close_button_animated.dart';
 import 'package:flutter/material.dart';
 
 // import 'package:vector_math/vector_math_64.dart' as vector;
@@ -89,6 +89,7 @@ class FullScreenPageCustom extends StatefulWidget {
   final DisposeLevel? disposeLevel;
 
   @override
+  // ignore: library_private_types_in_public_api
   _FullScreenPageCustomState createState() => _FullScreenPageCustomState();
 }
 
