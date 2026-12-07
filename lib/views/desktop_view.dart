@@ -4,12 +4,11 @@ import '../widgets/header/custom_tab_bar.dart';
 
 class DesktopView extends BaseView {
   const DesktopView(
-      {Key? key,
+      {super.key,
       Key? keyChild,
-      required controller,
-      required tabs,
-      required this.height})
-      : super(key: key, controller: controller, tabs: tabs);
+      required super.controller,
+      required super.tabs,
+      required this.height});
   final double height;
 
   @override

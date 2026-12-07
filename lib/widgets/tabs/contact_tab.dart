@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:curriculum_web/l10n/app_localizations.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:emailjs/emailjs.dart' as emailjs;
 import 'package:curriculum_web/utils/helpers.dart' as helper;
@@ -11,7 +11,7 @@ import 'package:curriculum_web/utils/helpers.dart' as helper;
 // el template json lo tenemos que poner a la par con la web por ejemplo user_name alli seria {{user_name}} y así
 
 class ContactTab extends StatefulWidget {
-  const ContactTab({Key? key}) : super(key: key);
+  const ContactTab({super.key});
 
   @override
   State<ContactTab> createState() => _ContactTabState();
@@ -246,7 +246,7 @@ class _ButtonForm extends StatelessWidget {
       child: ElevatedButton(
         style: ButtonStyle(
             backgroundColor:
-                MaterialStatePropertyAll(Theme.of(context).primaryColor)),
+                WidgetStatePropertyAll(Theme.of(context).primaryColor)),
         onPressed: () async {
           if (formKey.currentState!.validate()) {
             formKey.currentState?.save();
@@ -257,23 +257,23 @@ class _ButtonForm extends StatelessWidget {
               'message': msgForm
             };
             try {
-              await emailjs
-                  .send(
-                    dotenv.get('EMAILJS_SERVICE_KEY'),
-                    dotenv.get('EMAILJS_TEMPLATE_KEY'),
-                    templateParams,
-                    emailjs.Options(
-                      publicKey: dotenv.get('EMAILJS_PUBLIC_KEY'),
-                      privateKey: dotenv.get('EMAILJS_PRIVATE_KEY'),
-                    ),
-                  )
-                  .then((value) => ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                            content: Text(
-                          AppLocalizations.of(context)!.emailSended,
-                          style: const TextStyle(color: Colors.white),
-                        )),
-                      ));
+              await emailjs.send(
+                dotenv.get('EMAILJS_SERVICE_KEY'),
+                dotenv.get('EMAILJS_TEMPLATE_KEY'),
+                templateParams,
+                emailjs.Options(
+                  publicKey: dotenv.get('EMAILJS_PUBLIC_KEY'),
+                  privateKey: dotenv.get('EMAILJS_PRIVATE_KEY'),
+                ),
+              );
+              if (!context.mounted) return;
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                    content: Text(
+                  AppLocalizations.of(context)!.emailSended,
+                  style: const TextStyle(color: Colors.white),
+                )),
+              );
               // print('Email sended.');
             } catch (error) {
               print(error.toString());

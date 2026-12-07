@@ -3,13 +3,12 @@ import 'package:flutter/material.dart';
 
 class MobileView extends BaseView {
   const MobileView(
-      {Key? key,
+      {super.key,
       Key? keyChild,
-      required controller,
-      required tabs,
+      required super.controller,
+      required super.tabs,
       required this.scaffoldKey,
-      required this.width})
-      : super(key: key, controller: controller, tabs: tabs);
+      required this.width});
 
   final double width;
   final GlobalKey<ScaffoldState> scaffoldKey;

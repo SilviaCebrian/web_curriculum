@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 class CustomTabBar extends StatelessWidget {
-  const CustomTabBar({Key? key, required this.controller, required this.tabs})
-      : super(key: key);
+  const CustomTabBar({super.key, required this.controller, required this.tabs});
 
   final TabController controller;
   final List<Widget> tabs;

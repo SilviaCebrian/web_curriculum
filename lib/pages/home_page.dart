@@ -4,15 +4,14 @@ import 'package:curriculum_web/widgets/header/custom_tab.dart';
 import '../views/base_view.dart';
 import '../views/desktop_view.dart';
 import '../views/mobile_view.dart';
-import '../widgets/tabs/home_tab.dart';
 import '../widgets/tabs/about_me_tab.dart';
 import '../widgets/tabs/projects_tab.dart';
 import '../widgets/tabs/contact_tab.dart';
 import 'package:curriculum_web/utils/helpers.dart' as helper;
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:curriculum_web/l10n/app_localizations.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({Key? key}) : super(key: key);
+  const HomePage({super.key});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -79,7 +78,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.background,
+          color: Theme.of(context).colorScheme.surface,
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -126,7 +125,7 @@ class SideLayout extends StatelessWidget {
   final String linkedinPath = 'assets/icons/linkedin.png';
   final String githubPath = 'assets/icons/github.png';
 
-  const SideLayout({Key? key}) : super(key: key);
+  const SideLayout({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -153,8 +152,7 @@ class _ButtonLeftPanel extends StatelessWidget {
   final void Function() asyncFunc;
   final String url;
 
-  const _ButtonLeftPanel({Key? key, required this.asyncFunc, required this.url})
-      : super(key: key);
+  const _ButtonLeftPanel({required this.asyncFunc, required this.url});
 
   @override
   Widget build(BuildContext context) {

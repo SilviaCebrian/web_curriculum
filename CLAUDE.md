@@ -1,0 +1,26 @@
+# curriculum_web
+
+CV personal de Silvia (Flutter web, dark, es/en). Se publica en https://silviacebrian.github.io/curriculum/.
+
+## Comandos
+- `flutter pub get` / `flutter gen-l10n` (tras tocar `lib/l10n/*.arb`)
+- `flutter analyze`
+- `flutter test -r failures-only 2>/dev/null`
+- `flutter run -d chrome` / `flutter build web`
+- Hace falta `dotenv` en la raíz (copia de `dotenv_plantilla`, ignorado en git). No lo leas ni lo subas.
+
+## Estructura
+- `lib/main.dart`, `lib/pages/home_page.dart` (pestañas + breakpoint 1500 px)
+- `lib/views/` (base, desktop, mobile), `lib/theme/my_theme.dart`, `lib/utils/helpers.dart` (enlaces)
+- `lib/widgets/{tabs,header,custom}`; proyectos en `widgets/tabs/projects_tab_widgets/`
+- `lib/l10n/app_es.arb` (plantilla) y `app_en.arb`
+- `assets/photos/<flutter|unity|solidity>/<proyecto>/`, fuentes en `assets/fonts/`
+
+## Convenciones
+- Carpetas en minúscula; textos siempre por AppLocalizations; tema vía `Theme.of(context)`.
+
+## Skills (`.claude/skills/`)
+- `flutter-ui`: interfaz, tema, fuentes, breakpoints y retoques sin romper responsive.
+- `add-project`: añadir un proyecto (fotos, pubspec, ARB, Entry) al portfolio.
+- `i18n-texts`: añadir/cambiar textos es/en y regenerar l10n.
+- `build-deploy-web`: dotenv, build web, base-href y verificación.

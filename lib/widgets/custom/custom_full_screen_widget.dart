@@ -1,6 +1,6 @@
 // ignore_for_file: constant_identifier_names
 
-library full_screen_image_null_safe;
+library;
 
 import 'package:curriculum_web/widgets/custom/close_button_animated.dart';
 import 'package:flutter/material.dart';
@@ -9,13 +9,12 @@ import 'package:flutter/material.dart';
 //full_screen_image_null_safe package
 class CustomFullScreenWidget extends StatelessWidget {
   const CustomFullScreenWidget(
-      {Key? key,
+      {super.key,
       required this.backgroundColor,
       this.backgroundIsTransparent = true,
       this.disposeLevel,
       required this.path,
-      required this.size})
-      : super(key: key);
+      required this.size});
 
   final String path;
   final Color backgroundColor;
@@ -32,9 +31,9 @@ class CustomFullScreenWidget extends StatelessWidget {
               PageRouteBuilder(
                   opaque: false,
                   barrierColor: backgroundIsTransparent
-                      ? Colors.white.withOpacity(0)
+                      ? Colors.white.withValues(alpha: 0)
                       : backgroundColor,
-                  pageBuilder: (BuildContext context, _, __) {
+                  pageBuilder: (BuildContext context, _, _) {
                     return FullScreenPageCustom(
                       backgroundColor: backgroundColor,
                       backgroundIsTransparent: backgroundIsTransparent,
@@ -76,12 +75,11 @@ enum DisposeLevel { High, Medium, Low }
 
 class FullScreenPageCustom extends StatefulWidget {
   const FullScreenPageCustom(
-      {Key? key,
+      {super.key,
       required this.child,
       this.backgroundColor = Colors.black,
       this.backgroundIsTransparent = true,
-      this.disposeLevel = DisposeLevel.Medium})
-      : super(key: key);
+      this.disposeLevel = DisposeLevel.Medium});
 
   final Widget child;
   final Color backgroundColor;
@@ -114,7 +112,7 @@ class _FullScreenPageCustomState extends State<FullScreenPageCustom> {
     animationDuration = Duration.zero;
   }
 
-  setDisposeLevel() {
+  void setDisposeLevel() {
     setState(() {
       if (widget.disposeLevel == DisposeLevel.High) {
         disposeLimit = 300;
@@ -127,14 +125,14 @@ class _FullScreenPageCustomState extends State<FullScreenPageCustom> {
   }
 
   // ignore: unused_element
-  void _startVerticalDrag(details) {
+  void _startVerticalDrag(DragStartDetails details) {
     setState(() {
       initialPositionY = details.globalPosition.dy;
     });
   }
 
   // ignore: unused_element
-  void _whileVerticalDrag(details) {
+  void _whileVerticalDrag(DragUpdateDetails details) {
     setState(() {
       currentPositionY = details.globalPosition.dy;
       positionYDelta = currentPositionY! - initialPositionY!;
@@ -142,7 +140,7 @@ class _FullScreenPageCustomState extends State<FullScreenPageCustom> {
     });
   }
 
-  setOpacity() {
+  void setOpacity() {
     double tmp = positionYDelta < 0
         ? 1 - ((positionYDelta / 1000) * -1)
         : 1 - (positionYDelta / 1000);
@@ -161,7 +159,7 @@ class _FullScreenPageCustomState extends State<FullScreenPageCustom> {
   }
 
   // ignore: unused_element
-  _endVerticalDrag(DragEndDetails details) {
+  void _endVerticalDrag(DragEndDetails details) {
     if (positionYDelta > disposeLimit || positionYDelta < -disposeLimit) {
       Navigator.of(context).pop();
     } else {
@@ -188,7 +186,7 @@ class _FullScreenPageCustomState extends State<FullScreenPageCustom> {
       body: GestureDetector(
         onTap: () => Navigator.of(context).pop(),
         child: Container(
-            color: widget.backgroundColor.withOpacity(opacity),
+            color: widget.backgroundColor.withValues(alpha: opacity),
             constraints: BoxConstraints.expand(
               height: MediaQuery.of(context).size.height,
             ),

@@ -4,11 +4,10 @@ import '../custom/close_button_animated.dart';
 
 class CustomDrawer extends StatefulWidget {
   const CustomDrawer(
-      {Key? key,
+      {super.key,
       required this.tabs,
       required this.height,
-      required this.controller})
-      : super(key: key);
+      required this.controller});
   final List<ContentView> tabs;
   final double height;
   final TabController controller;
@@ -58,7 +57,7 @@ class _CustomDrawerState extends State<CustomDrawer>
     return Container(
         width: size.width,
         height: size.height,
-        color: theme.colorScheme.background,
+        color: theme.colorScheme.surface,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,

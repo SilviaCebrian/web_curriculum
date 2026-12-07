@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import '../widgets/header/custom_tab.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:curriculum_web/l10n/app_localizations.dart';
 import 'package:curriculum_web/utils/helpers.dart' as helper;
 
 abstract class BaseView extends StatelessWidget {
   final TabController controller;
   final List<ContentView> tabs;
-  const BaseView({Key? key, required this.controller, required this.tabs})
-      : super(key: key);
+  const BaseView({super.key, required this.controller, required this.tabs});
 }
 
 class ContentViewWidget extends StatelessWidget {
@@ -16,12 +15,11 @@ class ContentViewWidget extends StatelessWidget {
   final Widget widgetChild;
   final double screenRef;
   const ContentViewWidget(
-      {Key? key,
+      {super.key,
       required this.controller,
       required this.tabs,
       required this.widgetChild,
-      required this.screenRef})
-      : super(key: key);
+      required this.screenRef});
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -89,8 +87,8 @@ class ContentViewWidget extends StatelessWidget {
 
 class EmailViewWidget extends StatelessWidget {
   const EmailViewWidget({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -98,7 +96,7 @@ class EmailViewWidget extends StatelessWidget {
     return TextButton(
         style: ButtonStyle(
             overlayColor:
-                MaterialStatePropertyAll(Theme.of(context).primaryColor)),
+                WidgetStatePropertyAll(Theme.of(context).primaryColor)),
         onPressed: () => helper.mailTo,
         child: Align(
           alignment: Alignment.center,

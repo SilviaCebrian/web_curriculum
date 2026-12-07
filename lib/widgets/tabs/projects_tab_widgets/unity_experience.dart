@@ -1,10 +1,10 @@
 import 'package:curriculum_web/widgets/tabs/projects_tab.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:curriculum_web/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class UnityExperience extends StatelessWidget {
   final GlobalKey keyW;
-  const UnityExperience({Key? key, required this.keyW}) : super(key: key);
+  const UnityExperience({super.key, required this.keyW});
 
   @override
   Widget build(BuildContext context) {

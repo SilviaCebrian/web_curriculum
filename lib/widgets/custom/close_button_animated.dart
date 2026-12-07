@@ -3,11 +3,10 @@ import 'package:simple_animated_icon/simple_animated_icon.dart';
 
 class CloseButtonAnimated extends StatefulWidget {
   const CloseButtonAnimated(
-      {Key? key,
+      {super.key,
       required this.buttonSize,
       required this.onPressed,
-      required this.color})
-      : super(key: key);
+      required this.color});
   final double buttonSize;
   final Function onPressed;
   final Color color;

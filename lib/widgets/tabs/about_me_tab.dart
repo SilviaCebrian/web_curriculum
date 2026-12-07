@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import '../custom/animated_list.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:curriculum_web/l10n/app_localizations.dart';
 
 class AboutMeTab extends StatefulWidget {
-  const AboutMeTab({Key? key}) : super(key: key);
+  const AboutMeTab({super.key});
 
   @override
   State<AboutMeTab> createState() => _AboutMeTabState();
@@ -249,11 +249,10 @@ class _AboutContentRight extends StatelessWidget {
 
 class _CurriculumEntryWidget extends StatelessWidget {
   const _CurriculumEntryWidget({
-    Key? key,
     required this.context,
     required this.text1,
     required this.list,
-  }) : super(key: key);
+  });
 
   final BuildContext context;
   final String text1;

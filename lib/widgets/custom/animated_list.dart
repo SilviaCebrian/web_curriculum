@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 
 class AnimatedCustomList extends StatefulWidget {
   const AnimatedCustomList(
-      {Key? key,
+      {super.key,
       required this.items,
       required this.padding,
       required this.initialDelay,
       required this.direction,
-      required this.height, required this.fromTop})
-      : super(key: key);
+      required this.height, required this.fromTop});
   final List<Widget> items;
   final EdgeInsets padding;
   final int initialDelay;
@@ -26,8 +25,7 @@ class _AnimatedCustomListState extends State<AnimatedCustomList>
   static const _staggerTime = Duration(milliseconds: 200);
   static const _buttonDelayTime = Duration(milliseconds: 150);
   static const _buttonTime = Duration(milliseconds: 500);
-// ignore: prefer_typing_uninitialized_variables
-  late var _animationDuration;
+  late Duration _animationDuration;
   final List<Interval> _itemSlideIntervals = [];
   // ignore: unused_field
   late Interval _buttonInterval;

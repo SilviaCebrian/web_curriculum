@@ -4,15 +4,14 @@ import 'package:curriculum_web/widgets/tabs/projects_tab_widgets/unity_experienc
 import 'package:flutter/material.dart';
 import 'package:curriculum_web/widgets/custom/animated_list.dart';
 import '../custom/custom_full_screen_widget.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:curriculum_web/l10n/app_localizations.dart';
 import 'package:curriculum_web/utils/helpers.dart' as helper;
-errwrwer
 //TODO: acabar con los widgets y optimizar esto
 //TODO: esto hay que optimizarlo, no puede cargar todo de una IMPORTANTE
 class ProyectsTab extends StatefulWidget {
   static Size portrait = const Size(250, 350);
   static Size landscape = const Size(450, 250);
-  const ProyectsTab({Key? key}) : super(key: key);
+  const ProyectsTab({super.key});
 
   @override
   State<ProyectsTab> createState() => _ProyectsTabState();
@@ -94,12 +93,11 @@ class ProjectTabSection extends StatelessWidget {
   final String sectionTitle;
   final List<Widget> listEntries;
   const ProjectTabSection(
-      {Key? key,
+      {super.key,
       required this.keyW,
       required this.iconURL,
       required this.sectionTitle,
-      required this.listEntries})
-      : super(key: key);
+      required this.listEntries});
 
   @override
   Widget build(BuildContext context) {
@@ -191,12 +189,10 @@ class _LateralScrollIconButton extends StatelessWidget {
 
 class _H1 extends StatelessWidget {
   const _H1({
-    Key? key,
     required double fontSize,
     required String text,
   })  : _fontSize = fontSize,
-        _text = text,
-        super(key: key);
+        _text = text;
 
   final double _fontSize;
   final String _text;
@@ -227,7 +223,7 @@ class _H1 extends StatelessWidget {
   }
 }
 
-abstract class AdaptiveTextSize {
+mixin AdaptiveTextSize {
   double getadaptiveTextSize(BuildContext context, dynamic value) {
     // 720 is medium screen height
     return (value / 720) * MediaQuery.of(context).size.height * 1.1;
@@ -247,14 +243,13 @@ class Entry extends StatelessWidget with AdaptiveTextSize {
   final List<CustomImages> images;
   final Size imageSize;
   const Entry(
-      {Key? key,
+      {super.key,
       required this.title,
       required this.description,
       required this.links,
       required this.tecnologies,
       required this.images,
-      required this.imageSize})
-      : super(key: key);
+      required this.imageSize});
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -364,7 +359,7 @@ class Entry extends StatelessWidget with AdaptiveTextSize {
               : CustomFullScreenWidget(
                   size: imageSize,
                   path: images[i].path,
-                  backgroundColor: Theme.of(context).colorScheme.background,
+                  backgroundColor: Theme.of(context).colorScheme.surface,
                 ),
           images[i].description.isEmpty
               ? Container()
@@ -443,8 +438,7 @@ class CustomHref extends StatelessWidget with AdaptiveTextSize {
   final Uri uri;
   final String text;
 
-  CustomHref({Key? key, required this.uri, required this.text})
-      : super(key: key);
+  CustomHref({super.key, required this.uri, required this.text});
 
   @override
   Widget build(BuildContext context) {

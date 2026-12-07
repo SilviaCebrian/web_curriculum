@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class CustomTab extends StatelessWidget {
   final String title;
   final int position;
-  const CustomTab({Key? key, required this.title, required this.position}) : super(key: key);
+  const CustomTab({super.key, required this.title, required this.position});
   @override
   Widget build(BuildContext context) {
     return Tab(

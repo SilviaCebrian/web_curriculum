@@ -1,10 +1,10 @@
 import 'package:curriculum_web/theme/my_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:curriculum_web/widgets/custom/animated_list.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:curriculum_web/l10n/app_localizations.dart';
 
 class HomeTab extends StatefulWidget {
-  const HomeTab({Key? key}) : super(key: key);
+  const HomeTab({super.key});
 
   @override
   State<HomeTab> createState() => _HomeTabState();
@@ -31,7 +31,7 @@ class _HomeTabState extends State<HomeTab> {
                         fit: BoxFit.cover,
                         image: const AssetImage('assets/photos/keyboard.jpg'),
                         colorFilter: ColorFilter.mode(
-                          Colors.purple.withOpacity(0.8),
+                          Colors.purple.withValues(alpha: 0.8),
                           BlendMode.hue,
                         ))),
                 child: isScreenWide
@@ -125,7 +125,7 @@ class _Me extends StatelessWidget {
         // shape: BoxShape.circle,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.3),
+            color: Colors.black.withValues(alpha: 0.3),
             spreadRadius: 4,
             blurRadius: 8,
             offset: const Offset(0, 4),
@@ -141,7 +141,7 @@ class _Me extends StatelessWidget {
         borderRadius: BorderRadius.circular(52),
         child: ColorFiltered(
           colorFilter: ColorFilter.mode(
-            Colors.black.withOpacity(0.2), // Ajusta la opacidad aquí
+            Colors.black.withValues(alpha: 0.2), // Ajusta la opacidad aquí
             BlendMode.darken,
           ),
           child: Image.asset(
