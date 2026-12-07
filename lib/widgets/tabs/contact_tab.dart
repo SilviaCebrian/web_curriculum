@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:curriculum_web/theme/my_theme.dart';
 import 'package:curriculum_web/l10n/app_localizations.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:emailjs/emailjs.dart' as emailjs;
@@ -159,8 +160,7 @@ class _ContactType extends StatelessWidget {
           Text(
             text,
             style: TextStyle(
-              decoration: TextDecoration.underline,
-              color: Theme.of(context).primaryColor.withRed(250),
+              color: Theme.of(context).linkColor,
               fontFamily: 'Questrial',
               fontSize: 18,
             ),
@@ -296,7 +296,7 @@ class _AboutContentRightState extends State<_AboutContentRight> {
                         child: Icon(
                           FontAwesomeIcons.arrowTurnDown,
                           size: 35,
-                          color: Theme.of(context).primaryColor.withRed(200),
+                          color: Theme.of(context).primaryColor,
                         ),
                       ),
                     ),

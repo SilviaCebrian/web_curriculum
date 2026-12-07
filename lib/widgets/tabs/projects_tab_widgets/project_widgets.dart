@@ -6,6 +6,7 @@ import 'package:curriculum_web/utils/breakpoints.dart';
 import 'package:curriculum_web/utils/helpers.dart' as helper;
 import 'package:curriculum_web/widgets/custom/custom_full_screen_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:curriculum_web/theme/my_theme.dart';
 
 /// Imágenes por fila en la galería de cada proyecto.
 const int kImagesPerRow = 3;
@@ -194,10 +195,9 @@ class _ProjectLinkText extends StatelessWidget {
           link.text(AppLocalizations.of(context)!),
           textAlign: TextAlign.start,
           style: TextStyle(
-            decoration: TextDecoration.underline,
             fontFamily: 'Questrial',
             fontSize: adaptiveTextSize(context, 13),
-            color: Theme.of(context).primaryColor.withRed(250),
+            color: Theme.of(context).linkColor,
           ),
         ),
       ),

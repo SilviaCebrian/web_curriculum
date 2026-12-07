@@ -22,7 +22,7 @@ class DesktopView extends BaseView {
             tabs: tabs.map((e) => e.tab).toList(),
           ),
           const Padding(
-            padding: EdgeInsets.only(left: 50),
+            padding: EdgeInsets.only(left: 40, right: 24),
             child: EmailViewWidget(),
           )
         ]),

@@ -40,3 +40,9 @@ final myTheme = _base.copyWith(
     selectionHandleColor: Colors.deepPurple[300],
   ),
 );
+
+/// Colores derivados del tema.
+extension AppColors on ThemeData {
+  /// Enlaces: morado aclarado para que se lea bien sobre el fondo oscuro.
+  Color get linkColor => Color.lerp(primaryColor, Colors.white, 0.35)!;
+}
