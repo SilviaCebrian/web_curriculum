@@ -7,12 +7,15 @@ class CustomTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tab(
-      child: Text(title,
-          style: const TextStyle(
-              fontFamily: 'Dangrek',
-              fontSize: 20,
-              color: Colors.white,
-              fontWeight: FontWeight.bold)),
+      child: Text(
+        title,
+        style: const TextStyle(
+          fontFamily: 'Dangrek',
+          fontSize: 20,
+          color: Colors.white,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
     );
   }
 }

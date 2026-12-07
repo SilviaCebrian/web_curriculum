@@ -164,16 +164,21 @@ class _AboutContentLeft extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text(
-                    isScreenWide
-                        ? AppLocalizations.of(context)!.yearsWorkingMultiText1
-                        : AppLocalizations.of(context)!.yearsWorkingMultiText2,
-                    textAlign: TextAlign.left,
-                    style: const TextStyle(
-                      leadingDistribution: TextLeadingDistribution.proportional,
-                      color: Colors.white,
-                      fontFamily: 'Questrial',
-                      fontSize: 25,
+                  Flexible(
+                    child: Text(
+                      isScreenWide
+                          ? AppLocalizations.of(context)!.yearsWorkingMultiText1
+                          : AppLocalizations.of(
+                              context,
+                            )!.yearsWorkingMultiText2,
+                      textAlign: TextAlign.left,
+                      style: const TextStyle(
+                        leadingDistribution:
+                            TextLeadingDistribution.proportional,
+                        color: Colors.white,
+                        fontFamily: 'Questrial',
+                        fontSize: 25,
+                      ),
                     ),
                   ),
                   Expanded(

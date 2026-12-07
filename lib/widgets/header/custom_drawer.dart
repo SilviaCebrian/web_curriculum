@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../views/base_view.dart';
 import '../custom/close_button_animated.dart';
+import 'social_links.dart';
 
 class CustomDrawer extends StatefulWidget {
   const CustomDrawer({
@@ -120,6 +121,10 @@ class _CustomDrawerState extends State<CustomDrawer>
                 );
               }).toList(),
             ),
+          ),
+          const Padding(
+            padding: EdgeInsets.only(left: 30, bottom: 40),
+            child: SocialLinksRow(),
           ),
         ],
       ),

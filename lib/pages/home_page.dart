@@ -8,7 +8,7 @@ import '../widgets/tabs/about_me_tab.dart';
 import '../widgets/tabs/home_tab.dart';
 import '../widgets/tabs/projects_tab.dart';
 import '../widgets/tabs/contact_tab.dart';
-import 'package:curriculum_web/utils/helpers.dart' as helper;
+import 'package:curriculum_web/widgets/header/social_links.dart';
 import 'package:curriculum_web/l10n/app_localizations.dart';
 import 'package:curriculum_web/utils/breakpoints.dart';
 
@@ -84,7 +84,8 @@ class _HomePageState extends State<HomePage>
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const SideLayout(),
+            // En móvil los enlaces van en el menú: la barra comería ancho.
+            if (isDesktopWidth(screenWidth)) const SideLayout(),
             Expanded(
               child: Padding(
                 padding: EdgeInsets.only(
@@ -120,78 +121,6 @@ class _HomePageState extends State<HomePage>
         height: screenHeight,
       ),
       key: scaffoldKey,
-    );
-  }
-}
-
-class SideLayout extends StatelessWidget {
-  final String linkedinPath = 'assets/icons/linkedin.png';
-  final String githubPath = 'assets/icons/github.png';
-
-  const SideLayout({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(15),
-      color: Theme.of(context).primaryColor.withAlpha(50),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 50.0),
-            child: _ButtonLeftPanel(
-              asyncFunc: helper.linkedin,
-              url: linkedinPath,
-              label: 'LinkedIn',
-            ),
-          ),
-          _ButtonLeftPanel(
-            asyncFunc: helper.github,
-            url: githubPath,
-            label: 'GitHub',
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ButtonLeftPanel extends StatelessWidget {
-  final void Function() asyncFunc;
-  final String url;
-
-  /// Nombre de la red (marca, no se traduce).
-  final String label;
-
-  const _ButtonLeftPanel({
-    required this.asyncFunc,
-    required this.url,
-    required this.label,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: label,
-      child: Semantics(
-        button: true,
-        link: true,
-        label: label,
-        excludeSemantics: true,
-        child: InkWell(
-          hoverColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          child: Image(
-            image: AssetImage(url),
-            semanticLabel: label,
-            width: 30,
-            height: 30,
-          ),
-          onTap: () => asyncFunc(),
-        ),
-      ),
     );
   }
 }

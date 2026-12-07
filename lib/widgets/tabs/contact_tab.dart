@@ -35,21 +35,18 @@ class _ContactTabState extends State<ContactTab> {
         return SingleChildScrollView(
           controller: _scrollController,
           child: Container(
-              key: _key,
-              margin: EdgeInsets.only(top: isScreenWide ? 150 : 50),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: size.width * 0.05,
-                ),
-                child: Flex(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    direction: isScreenWide ? Axis.horizontal : Axis.vertical,
-                    children: const [
-                      _AboutContentLeft(),
-                      _AboutContentRight()
-                    ]),
-              )),
+            key: _key,
+            margin: EdgeInsets.only(top: isScreenWide ? 150 : 50),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: size.width * 0.05),
+              child: Flex(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                direction: isScreenWide ? Axis.horizontal : Axis.vertical,
+                children: const [_AboutContentLeft(), _AboutContentRight()],
+              ),
+            ),
+          ),
         );
       },
     );
@@ -64,7 +61,11 @@ class _ContentBase extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool isScreenWide = isDesktop(context);
     return Container(
-      padding: EdgeInsets.only(left: 50, right: 50, top: isScreenWide ? 0 : 50),
+      padding: EdgeInsets.only(
+        left: isScreenWide ? 50 : 0,
+        right: isScreenWide ? 50 : 0,
+        top: isScreenWide ? 0 : 50,
+      ),
       width: MediaQuery.sizeOf(context).width / (isScreenWide ? 3 : 1),
       child: _child,
     );
@@ -77,48 +78,61 @@ class _AboutContentLeft extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isScreenWide = isDesktop(context);
-    return _ContentBase(Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        Text(
-          AppLocalizations.of(context)!.contactText,
-          style: const TextStyle(
-              color: Colors.white, fontFamily: 'Dangrek', fontSize: 32),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 25.0),
-          child: Text(
-            AppLocalizations.of(context)!.contactText2,
+    return _ContentBase(
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Text(
+            AppLocalizations.of(context)!.contactText,
             style: const TextStyle(
-                color: Colors.grey, fontFamily: 'Questrial', fontSize: 20),
+              color: Colors.white,
+              fontFamily: 'Dangrek',
+              fontSize: 32,
+            ),
           ),
-        ),
-        SizedBox(
-          height: MediaQuery.sizeOf(context).height / 2,
-          child: Padding(
-            padding: EdgeInsets.only(left: 8.0, bottom: isScreenWide ? 50 : 0),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 25.0),
+            child: Text(
+              AppLocalizations.of(context)!.contactText2,
+              style: const TextStyle(
+                color: Colors.grey,
+                fontFamily: 'Questrial',
+                fontSize: 20,
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.only(
+              left: 8.0,
+              top: 10,
+              bottom: isScreenWide ? 50 : 0,
+            ),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 28,
               children: [
                 _ContactType(
-                    text: 'Telegram',
-                    icon: FontAwesomeIcons.telegram,
-                    actionClick: () => helper.telegram()),
+                  text: 'Telegram',
+                  icon: FontAwesomeIcons.telegram,
+                  actionClick: () => helper.telegram(),
+                ),
                 _ContactType(
-                    text: 'X',
-                    icon: FontAwesomeIcons.xTwitter,
-                    actionClick: () => helper.twitter()),
+                  text: 'X',
+                  icon: FontAwesomeIcons.xTwitter,
+                  actionClick: () => helper.twitter(),
+                ),
                 _ContactType(
-                    text: 'E-mail',
-                    icon: Icons.email,
-                    actionClick: () => helper.mailTo()),
+                  text: 'E-mail',
+                  icon: Icons.email,
+                  actionClick: () => helper.mailTo(),
+                ),
               ],
             ),
           ),
-        ),
-      ],
-    ));
+        ],
+      ),
+    );
   }
 }
 
@@ -126,33 +140,34 @@ class _ContactType extends StatelessWidget {
   final String text;
   final IconData icon;
   final void Function() actionClick;
-  const _ContactType(
-      {required this.text, required this.icon, required this.actionClick});
+  const _ContactType({
+    required this.text,
+    required this.icon,
+    required this.actionClick,
+  });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-        onTap: () => actionClick(),
-        child: Row(
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(right: 15.0),
-              child: Icon(
-                icon,
-                size: 35,
-                color: Colors.white,
-              ),
+      onTap: () => actionClick(),
+      child: Row(
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(right: 15.0),
+            child: Icon(icon, size: 35, color: Colors.white),
+          ),
+          Text(
+            text,
+            style: TextStyle(
+              decoration: TextDecoration.underline,
+              color: Theme.of(context).primaryColor.withRed(250),
+              fontFamily: 'Questrial',
+              fontSize: 18,
             ),
-            Text(
-              text,
-              style: TextStyle(
-                  decoration: TextDecoration.underline,
-                  color: Theme.of(context).primaryColor.withRed(250),
-                  fontFamily: 'Questrial',
-                  fontSize: 18),
-            ),
-          ],
-        ));
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -165,13 +180,15 @@ class _AboutContentRight extends StatefulWidget {
 
 class _AboutContentRightState extends State<_AboutContentRight> {
   // Claves públicas de EmailJS: se pasan con --dart-define-from-file=emailjs.json
-  static const String _serviceId = String.fromEnvironment('EMAILJS_SERVICE_KEY');
-  static const String _templateId =
-      String.fromEnvironment('EMAILJS_TEMPLATE_KEY');
+  static const String _serviceId = String.fromEnvironment(
+    'EMAILJS_SERVICE_KEY',
+  );
+  static const String _templateId = String.fromEnvironment(
+    'EMAILJS_TEMPLATE_KEY',
+  );
   static const String _publicKey = String.fromEnvironment('EMAILJS_PUBLIC_KEY');
 
-  static final RegExp _emailRegExp =
-      RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]{2,}$');
+  static final RegExp _emailRegExp = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]{2,}$');
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _nameController = TextEditingController();
@@ -201,8 +218,10 @@ class _AboutContentRightState extends State<_AboutContentRight> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
     if (_serviceId.isEmpty || _templateId.isEmpty || _publicKey.isEmpty) {
-      _showSnackBar(AppLocalizations.of(context)!.contactNotConfigured,
-          error: true);
+      _showSnackBar(
+        AppLocalizations.of(context)!.contactNotConfigured,
+        error: true,
+      );
       return;
     }
 
@@ -242,10 +261,15 @@ class _AboutContentRightState extends State<_AboutContentRight> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.contactAlternativeText,
-              textAlign: TextAlign.start,
-              style: const TextStyle(
-                  color: Colors.white, fontFamily: 'Dangrek', fontSize: 32)),
+          Text(
+            l10n.contactAlternativeText,
+            textAlign: TextAlign.start,
+            style: const TextStyle(
+              color: Colors.white,
+              fontFamily: 'Dangrek',
+              fontSize: 32,
+            ),
+          ),
           Form(
             key: _formKey,
             child: Column(
@@ -304,10 +328,10 @@ class _AboutContentRightState extends State<_AboutContentRight> {
                     ),
                     _ButtonForm(sending: _sending, onPressed: _send),
                   ],
-                )
+                ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );
@@ -325,8 +349,10 @@ class _ButtonForm extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: ElevatedButton(
         style: ButtonStyle(
-            backgroundColor:
-                WidgetStatePropertyAll(Theme.of(context).primaryColor)),
+          backgroundColor: WidgetStatePropertyAll(
+            Theme.of(context).primaryColor,
+          ),
+        ),
         onPressed: sending ? null : onPressed,
         child: Padding(
           padding: const EdgeInsets.all(10.0),
@@ -335,7 +361,9 @@ class _ButtonForm extends StatelessWidget {
                   width: 20,
                   height: 20,
                   child: CircularProgressIndicator(
-                      strokeWidth: 2, color: Colors.white),
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
                 )
               : Text(AppLocalizations.of(context)!.contactAction),
         ),
@@ -365,10 +393,10 @@ class _TextFieldCustom extends StatelessWidget {
     bool multiline = false,
     this.keyboardType,
     this.extraValidator,
-  })  : _text1 = hint,
-        _text2 = label,
-        _icon = icon,
-        _multiline = multiline;
+  }) : _text1 = hint,
+       _text2 = label,
+       _icon = icon,
+       _multiline = multiline;
 
   @override
   Widget build(BuildContext context) {
@@ -381,14 +409,16 @@ class _TextFieldCustom extends StatelessWidget {
         enabled: enabled,
         maxLength: maxLength,
         textAlignVertical: TextAlignVertical.center,
-        keyboardType: keyboardType ??
+        keyboardType:
+            keyboardType ??
             (_multiline ? TextInputType.multiline : TextInputType.text),
         maxLines: _multiline ? 5 : 1,
         minLines: _multiline ? 5 : 1,
         decoration: InputDecoration(
           enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10.0),
-              borderSide: const BorderSide(width: 1, color: Colors.white)),
+            borderRadius: BorderRadius.circular(10.0),
+            borderSide: const BorderSide(width: 1, color: Colors.white),
+          ),
           focusedBorder: OutlineInputBorder(
             borderSide: const BorderSide(color: Colors.white, width: 2.0),
             borderRadius: BorderRadius.circular(10.0),
@@ -404,15 +434,10 @@ class _TextFieldCustom extends StatelessWidget {
                     alignment: Alignment.topCenter,
                     widthFactor: 1.0,
                     heightFactor: 5.0,
-                    child: Icon(
-                      _icon,
-                      color: Colors.white,
-                    ),
-                  ))
-              : Icon(
-                  _icon,
-                  color: Colors.white,
-                ),
+                    child: Icon(_icon, color: Colors.white),
+                  ),
+                )
+              : Icon(_icon, color: Colors.white),
           hoverColor: primaryColor.withAlpha(50),
           hintText: _text1,
           hintStyle: _whiteTextStyle,
