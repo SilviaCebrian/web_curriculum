@@ -1053,4 +1053,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get formEmptyField => 'The field cannot be left empty.';
+
+  @override
+  String get textVersionLink => 'Text version / CV';
 }

@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:curriculum_web/theme/my_theme.dart';
 import 'package:curriculum_web/pages/home_page.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:curriculum_web/l10n/app_localizations.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  // En web, Flutter pinta en canvas: con la semántica activa el texto también
+  // existe en el DOM (lectores de pantalla, buscadores que ejecutan JS).
+  SemanticsBinding.instance.ensureSemantics();
   runApp(const MyApp());
 }
 

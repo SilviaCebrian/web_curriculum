@@ -317,5 +317,6 @@
   "symbolText": " *",
   "emailSended": "Email sent.",
   "contactAction": "Contact",
-  "formEmptyField": "The field cannot be left empty."
+  "formEmptyField": "The field cannot be left empty.",
+  "textVersionLink": "Text version / CV"
 }

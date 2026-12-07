@@ -1939,6 +1939,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No puede quedar el campo vacío.'**
   String get formEmptyField;
+
+  /// No description provided for @textVersionLink.
+  ///
+  /// In es, this message translates to:
+  /// **'Versión texto / CV'**
+  String get textVersionLink;
 }
 
 class _AppLocalizationsDelegate

@@ -24,7 +24,7 @@ void mailTo() {
 
 void linkedin() {
   final Uri uri = Uri(
-      scheme: 'https', host: 'linkedin.com', path: '/in/silvia-c-95a434169/');
+      scheme: 'https', host: 'www.linkedin.com', path: '/in/silvia-cebrian-dev/');
   launchURL(uri);
 }
 
