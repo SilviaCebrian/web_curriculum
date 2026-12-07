@@ -101,7 +101,7 @@ class _CustomDrawerState extends State<CustomDrawer>
                       title: Text(
                         e.tab.title,
                         style: const TextStyle(
-                          fontFamily: 'Boogaloo',
+                          fontFamily: 'Dangrek',
                           fontSize: 28,
                           color: Colors.white,
                           fontWeight: FontWeight.bold,

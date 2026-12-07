@@ -21,7 +21,11 @@ double adaptiveTextSize(BuildContext context, double value) {
 Axis projectsDirection(BuildContext context) =>
     isDesktop(context) ? Axis.horizontal : Axis.vertical;
 
-/// Cabecera de sección (icono + nombre con sombra morada).
+/// "· FLUTTER:" -> "FLUTTER" (los textos del ARB llevan adornos).
+String plainSectionName(String name) =>
+    name.replaceAll(RegExp(r'[·:]'), '').trim();
+
+/// Cabecera de sección: icono + nombre, con una línea fina debajo.
 class ProjectSectionHeader extends StatelessWidget {
   final ProjectSection section;
   const ProjectSectionHeader({super.key, required this.section});
@@ -29,47 +33,28 @@ class ProjectSectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    final Color primary = Theme.of(context).primaryColor;
     return Container(
-      height: 75,
       margin: const EdgeInsets.only(bottom: 20.0),
+      padding: const EdgeInsets.only(bottom: 12),
       width: double.infinity,
       decoration: BoxDecoration(
         border: Border(
-          bottom: BorderSide(width: 2.0, color: Theme.of(context).primaryColor),
+          bottom: BorderSide(width: 1.0, color: primary.withAlpha(140)),
         ),
       ),
       child: Row(
         children: [
-          Container(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Image.asset(
-              section.iconPath,
-              width: 40,
-              height: 40,
-              alignment: Alignment.topCenter,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(bottom: 20.0, left: 20, right: 20),
+          Image.asset(section.iconPath, width: 32, height: 32),
+          const SizedBox(width: 16),
+          Flexible(
             child: Text(
-              section.name(l),
-              textAlign: TextAlign.start,
+              plainSectionName(section.name(l)),
               style: const TextStyle(
                 color: Colors.white,
-                fontFamily: 'Boogaloo',
-                fontSize: 50,
-                shadows: [
-                  Shadow(
-                    blurRadius: 1,
-                    color: Color.fromARGB(255, 0, 0, 0),
-                    offset: Offset(3.0, 3.0),
-                  ),
-                  Shadow(
-                    blurRadius: 1,
-                    color: Color(0xFF9E62B9),
-                    offset: Offset(1.0, 2.0),
-                  ),
-                ],
+                fontFamily: 'Dangrek',
+                fontSize: 36,
+                letterSpacing: 1.5,
               ),
             ),
           ),
@@ -102,7 +87,7 @@ class ProjectHeader extends StatelessWidget {
             textAlign: TextAlign.left,
             style: TextStyle(
               color: Theme.of(context).primaryColor,
-              fontFamily: 'Boogaloo',
+              fontFamily: 'Dangrek',
               fontSize: adaptiveTextSize(context, 26),
             ),
           ),

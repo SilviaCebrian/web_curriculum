@@ -49,7 +49,7 @@ class ContentViewWidget extends StatelessWidget {
                               text: '.',
                               style: TextStyle(
                                   color: Theme.of(context).primaryColor,
-                                  fontFamily: 'Boogaloo',
+                                  fontFamily: 'Dangrek',
                                   fontSize: 35)),
                         ],
                       ),

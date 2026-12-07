@@ -75,6 +75,8 @@ class _HomeTabState extends State<HomeTab> {
             _TextItem(text: AppLocalizations.of(context)!.knowledge_4),
             _TextItem(text: AppLocalizations.of(context)!.knowledge_5),
             _TextItem(text: AppLocalizations.of(context)!.knowledge_6),
+            _TextItem(text: AppLocalizations.of(context)!.knowledge_7),
+            _TextItem(text: AppLocalizations.of(context)!.knowledge_8),
           ],
           padding: const EdgeInsets.symmetric(horizontal: 36.0, vertical: 16),
           initialDelay: 250,
@@ -96,20 +98,8 @@ class _TextItem extends StatelessWidget {
       text,
       style: const TextStyle(
         color: Colors.white,
-        fontFamily: 'Boogaloo',
-        fontSize: 38,
-        shadows: [
-          Shadow(
-            blurRadius: 1,
-            color: Color.fromARGB(255, 0, 0, 0),
-            offset: Offset(3.0, 2.0),
-          ),
-          Shadow(
-            blurRadius: 1,
-            color: Color(0xFF9E62B9),
-            offset: Offset(1.0, 1.0),
-          ),
-        ],
+        fontFamily: 'Dangrek',
+        fontSize: 34,
       ),
     );
   }
@@ -179,18 +169,6 @@ class _Title extends StatelessWidget {
           color: Colors.white,
           fontFamily: 'Questrial',
           fontSize: fontSize,
-          shadows: const [
-            Shadow(
-              blurRadius: 1,
-              color: Color.fromARGB(255, 0, 0, 0),
-              offset: Offset(3.0, 3.0),
-            ),
-            Shadow(
-              blurRadius: 1,
-              color: Color(0xFF9E62B9),
-              offset: Offset(1.0, 2.0),
-            ),
-          ],
         ),
       ),
     );

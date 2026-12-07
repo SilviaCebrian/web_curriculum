@@ -85,7 +85,7 @@ class _ProyectsTabState extends State<ProyectsTab> {
               for (var i = 0; i < projectSections.length; i++)
                 _LateralScrollIconButton(
                   iconPath: projectSections[i].iconPath,
-                  tooltip: _plainName(projectSections[i].name(l)),
+                  tooltip: plainSectionName(projectSections[i].name(l)),
                   onPressed: () => _scrollToSection(i),
                 ),
             ],
@@ -94,10 +94,6 @@ class _ProyectsTabState extends State<ProyectsTab> {
       ],
     );
   }
-
-  /// "· FLUTTER:" -> "FLUTTER"
-  static String _plainName(String name) =>
-      name.replaceAll(RegExp(r'[·:]'), '').trim();
 
   Widget _sectionSliver(ProjectSection section, GlobalKey key) {
     // Cada proyecto = una cabecera + sus filas de imágenes, como elementos

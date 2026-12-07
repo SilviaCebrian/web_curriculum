@@ -214,7 +214,7 @@ class _AboutContentRight extends StatelessWidget {
       builder: (context, constraints) => SizedBox(
         // 500 en escritorio; en móvil no pasa del ancho disponible.
         width: _fitWidth(500, constraints),
-        height: 550,
+        height: 620,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -251,6 +251,14 @@ class _AboutContentRight extends StatelessWidget {
                 items: [
                   _CurriculumEntryWidget(
                     context: context,
+                    text1: AppLocalizations.of(context)!.experienceEntry4Title,
+                    list: [
+                      AppLocalizations.of(context)!.experienceEntry4Example1,
+                      AppLocalizations.of(context)!.experienceEntry4Example2,
+                    ],
+                  ),
+                  _CurriculumEntryWidget(
+                    context: context,
                     text1: AppLocalizations.of(context)!.experienceEntry2Title,
                     list: [
                       AppLocalizations.of(context)!.experienceEntry2Example1,
@@ -263,7 +271,6 @@ class _AboutContentRight extends StatelessWidget {
                     list: [
                       AppLocalizations.of(context)!.experienceEntry1Example1,
                       AppLocalizations.of(context)!.experienceEntry1Example2,
-                      AppLocalizations.of(context)!.experienceEntry1Example3,
                     ],
                   ),
                   _CurriculumEntryWidget(
@@ -280,7 +287,7 @@ class _AboutContentRight extends StatelessWidget {
                 ),
                 initialDelay: 500,
                 direction: Axis.vertical,
-                height: 400,
+                height: 470,
               ),
             ),
           ],
@@ -318,7 +325,7 @@ class _CurriculumEntryWidget extends StatelessWidget {
             text1,
             style: TextStyle(
               color: Theme.of(context).primaryColor,
-              fontFamily: 'Boogaloo',
+              fontFamily: 'Dangrek',
               fontSize: 25,
             ),
           ),
@@ -373,27 +380,27 @@ class _MoreThingsWidget extends StatelessWidget {
             ),
             _KnowledgeItemWidget(
               knowledgeWidgetHeight: _knowledgeWidgetHeight,
+              iconRoute: "assets/icons/architecture_patterns.png",
+              text1: AppLocalizations.of(context)!.otherKnowledge13Title,
+              text2: AppLocalizations.of(context)!.otherKnowledge13Description,
+            ),
+            _KnowledgeItemWidget(
+              knowledgeWidgetHeight: _knowledgeWidgetHeight,
               iconRoute: "assets/icons/herramienta.png",
               text1: AppLocalizations.of(context)!.otherKnowledge3Title,
               text2: AppLocalizations.of(context)!.otherKnowledge3Description,
             ),
             _KnowledgeItemWidget(
               knowledgeWidgetHeight: _knowledgeWidgetHeight,
+              iconRoute: "assets/icons/ai.png",
+              text1: AppLocalizations.of(context)!.otherKnowledge7Title,
+              text2: AppLocalizations.of(context)!.otherKnowledge7Description,
+            ),
+            _KnowledgeItemWidget(
+              knowledgeWidgetHeight: _knowledgeWidgetHeight,
               iconRoute: "assets/icons/firebase.png",
               text1: AppLocalizations.of(context)!.otherKnowledge15Title,
               text2: AppLocalizations.of(context)!.otherKnowledge15Description,
-            ),
-            _KnowledgeItemWidget(
-              knowledgeWidgetHeight: _knowledgeWidgetHeight,
-              iconRoute: "assets/icons/bd.png",
-              text1: AppLocalizations.of(context)!.otherKnowledge4Title,
-              text2: AppLocalizations.of(context)!.otherKnowledge4Description,
-            ),
-            _KnowledgeItemWidget(
-              knowledgeWidgetHeight: _knowledgeWidgetHeight,
-              iconRoute: "assets/icons/seo.png",
-              text1: AppLocalizations.of(context)!.otherKnowledge5Title,
-              text2: AppLocalizations.of(context)!.otherKnowledge5Description,
             ),
           ],
           padding: EdgeInsets.zero,
@@ -406,6 +413,26 @@ class _MoreThingsWidget extends StatelessWidget {
           child: AnimatedCustomList(
             fromTop: false,
             items: [
+              _KnowledgeItemWidget(
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/bd.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge4Title,
+                text2: AppLocalizations.of(context)!.otherKnowledge4Description,
+              ),
+              _KnowledgeItemWidget(
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/gestion.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge14Title,
+                text2: AppLocalizations.of(
+                  context,
+                )!.otherKnowledge14Description,
+              ),
+              _KnowledgeItemWidget(
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/seo.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge5Title,
+                text2: AppLocalizations.of(context)!.otherKnowledge5Description,
+              ),
               _KnowledgeItemWidget(
                 knowledgeWidgetHeight: _knowledgeWidgetHeight,
                 iconRoute: "assets/icons/version_control_2.png",
@@ -422,28 +449,6 @@ class _MoreThingsWidget extends StatelessWidget {
                   context,
                 )!.otherKnowledge12Description,
               ),
-              _KnowledgeItemWidget(
-                knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                iconRoute: "assets/icons/architecture_patterns.png",
-                text1: AppLocalizations.of(context)!.otherKnowledge13Title,
-                text2: AppLocalizations.of(
-                  context,
-                )!.otherKnowledge13Description,
-              ),
-              _KnowledgeItemWidget(
-                knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                iconRoute: "assets/icons/gestion.png",
-                text1: AppLocalizations.of(context)!.otherKnowledge14Title,
-                text2: AppLocalizations.of(
-                  context,
-                )!.otherKnowledge14Description,
-              ),
-              _KnowledgeItemWidget(
-                knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                iconRoute: "assets/icons/traducir.png",
-                text1: AppLocalizations.of(context)!.otherKnowledge1Title,
-                text2: AppLocalizations.of(context)!.otherKnowledge1Description,
-              ),
             ],
             padding: _isScreenWide ? EdgeInsets.zero : EdgeInsets.zero,
             initialDelay: 1600,
@@ -458,21 +463,15 @@ class _MoreThingsWidget extends StatelessWidget {
             items: [
               _KnowledgeItemWidget(
                 knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                iconRoute: "assets/icons/ar.png",
-                text1: AppLocalizations.of(context)!.otherKnowledge6Title,
-                text2: AppLocalizations.of(context)!.otherKnowledge6Description,
-              ),
-              _KnowledgeItemWidget(
-                knowledgeWidgetHeight: _knowledgeWidgetHeight,
-                iconRoute: "assets/icons/ai.png",
-                text1: AppLocalizations.of(context)!.otherKnowledge7Title,
-                text2: AppLocalizations.of(context)!.otherKnowledge7Description,
-              ),
-              _KnowledgeItemWidget(
-                knowledgeWidgetHeight: _knowledgeWidgetHeight,
                 iconRoute: "assets/icons/blockchain.png",
                 text1: AppLocalizations.of(context)!.otherKnowledge8Title,
                 text2: AppLocalizations.of(context)!.otherKnowledge8Description,
+              ),
+              _KnowledgeItemWidget(
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/ar.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge6Title,
+                text2: AppLocalizations.of(context)!.otherKnowledge6Description,
               ),
               _KnowledgeItemWidget(
                 knowledgeWidgetHeight: _knowledgeWidgetHeight,
@@ -487,6 +486,12 @@ class _MoreThingsWidget extends StatelessWidget {
                 text2: AppLocalizations.of(
                   context,
                 )!.otherKnowledge10Description,
+              ),
+              _KnowledgeItemWidget(
+                knowledgeWidgetHeight: _knowledgeWidgetHeight,
+                iconRoute: "assets/icons/traducir.png",
+                text1: AppLocalizations.of(context)!.otherKnowledge1Title,
+                text2: AppLocalizations.of(context)!.otherKnowledge1Description,
               ),
             ],
             padding: _isScreenWide ? EdgeInsets.zero : EdgeInsets.zero,

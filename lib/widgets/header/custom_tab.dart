@@ -9,7 +9,7 @@ class CustomTab extends StatelessWidget {
     return Tab(
       child: Text(title,
           style: const TextStyle(
-              fontFamily: 'Boogaloo',
+              fontFamily: 'Dangrek',
               fontSize: 20,
               color: Colors.white,
               fontWeight: FontWeight.bold)),
