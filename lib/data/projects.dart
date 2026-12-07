@@ -67,6 +67,7 @@ class ProjectSection {
 String _playStore(AppLocalizations _) => 'Play Store';
 String _appStore(AppLocalizations _) => 'App Store';
 String _inmertechPortal(AppLocalizations _) => 'Portal Inmertech';
+String _inmertechDemos(AppLocalizations _) => 'Demos Inmertech';
 
 /// Secciones de la pestaña Proyectos, en orden de aparición.
 /// Para añadir un proyecto: skill `add-project`.
@@ -75,13 +76,25 @@ final List<ProjectSection> projectSections = [
     iconPath: 'assets/icons/flutter.png',
     name: (l) => l.flutterName,
     projects: [
-      // Liflow: fotos pendientes (assets/photos/flutter/liflow/).
       Project(
         title: (l) => l.flutterContent6Title,
         subtitle: (l) => l.flutterContent6Subtitle,
         technologies: (l) => l.flutterContent6Tecnologies,
         links: const [],
-        images: const [],
+        images: [
+          ProjectImage('assets/photos/flutter/liflow/0_tasks.jpg',
+              (l) => l.flutterContent6Image4Title, (l) => l.flutterContent6Image4Description),
+          ProjectImage('assets/photos/flutter/liflow/1_pomodoro.jpg',
+              (l) => l.flutterContent6Image2Title, (l) => l.flutterContent6Image2Description),
+          ProjectImage('assets/photos/flutter/liflow/2_voice.jpg',
+              (l) => l.flutterContent6Image6Title, (l) => l.flutterContent6Image6Description),
+          ProjectImage('assets/photos/flutter/liflow/3_new_task.jpg',
+              (l) => l.flutterContent6Image3Title, (l) => l.flutterContent6Image3Description),
+          ProjectImage('assets/photos/flutter/liflow/4_other_avatar.jpg',
+              (l) => l.flutterContent6Image5Title, (l) => l.flutterContent6Image5Description),
+          ProjectImage('assets/photos/flutter/liflow/5_settings.jpg',
+              (l) => l.flutterContent6Image1Title, (l) => l.flutterContent6Image1Description),
+        ],
         shape: ProjectImageShape.portrait,
       ),
       Project(
@@ -90,26 +103,36 @@ final List<ProjectSection> projectSections = [
         technologies: (l) => l.flutterContent5Tecnologies,
         links: const [
           ProjectLink(url: 'https://playinmertech.com/', text: _inmertechPortal),
+          ProjectLink(
+              url: 'https://playinmertech.com/sim-demos', text: _inmertechDemos),
         ],
         images: [
-          ProjectImage('assets/photos/flutter/inmertech/0_login.png',
+          ProjectImage('assets/photos/flutter/inmertech/0_login.jpg',
               (l) => l.flutterContent5Image1Title, (l) => l.flutterContent5Image1Description),
-          ProjectImage('assets/photos/flutter/inmertech/1_portal_page.png',
+          ProjectImage('assets/photos/flutter/inmertech/1_portal_page.jpg',
               (l) => l.flutterContent5Image2Title, (l) => l.flutterContent5Image2Description),
-          ProjectImage('assets/photos/flutter/inmertech/2_game_detail.png',
+          ProjectImage('assets/photos/flutter/inmertech/2_game_detail.jpg',
               (l) => l.flutterContent5Image3Title, (l) => l.flutterContent5Image3Description),
-          ProjectImage('assets/photos/flutter/inmertech/3_reporting_pdf.png',
+          ProjectImage('assets/photos/flutter/inmertech/3_reporting_pdf.jpg',
               (l) => l.flutterContent5Image4Title, (l) => l.flutterContent5Image4Description),
-          ProjectImage('assets/photos/flutter/inmertech/4_sim_preview.png',
+          ProjectImage('assets/photos/flutter/inmertech/4_sim_preview.jpg',
               (l) => l.flutterContent5Image5Title, (l) => l.flutterContent5Image5Description),
-          ProjectImage('assets/photos/flutter/inmertech/5_visual_novel_preview.png',
+          ProjectImage('assets/photos/flutter/inmertech/5_visual_novel_preview.jpg',
               (l) => l.flutterContent5Image6Title, (l) => l.flutterContent5Image6Description),
-          ProjectImage('assets/photos/flutter/inmertech/6_decision_view.png',
+          ProjectImage('assets/photos/flutter/inmertech/6_decision_view.jpg',
               (l) => l.flutterContent5Image7Title, (l) => l.flutterContent5Image7Description),
-          ProjectImage('assets/photos/flutter/inmertech/7_example_event.png',
+          ProjectImage('assets/photos/flutter/inmertech/7_example_event.jpg',
               (l) => l.flutterContent5Image8Title, (l) => l.flutterContent5Image8Description),
-          ProjectImage('assets/photos/flutter/inmertech/8_results_view.png',
+          ProjectImage('assets/photos/flutter/inmertech/8_results_view.jpg',
               (l) => l.flutterContent5Image9Title, (l) => l.flutterContent5Image9Description),
+          ProjectImage('assets/photos/flutter/inmertech/9_ia_chat.jpg',
+              (l) => l.flutterContent5Image10Title, (l) => l.flutterContent5Image10Description),
+          ProjectImage('assets/photos/flutter/inmertech/10_ia_admin.jpg',
+              (l) => l.flutterContent5Image11Title, (l) => l.flutterContent5Image11Description),
+          ProjectImage('assets/photos/flutter/inmertech/11_ceo_ciudad.jpg',
+              (l) => l.flutterContent5Image12Title, (l) => l.flutterContent5Image12Description),
+          ProjectImage('assets/photos/flutter/inmertech/12_ceo_panel.jpg',
+              (l) => l.flutterContent5Image13Title, (l) => l.flutterContent5Image13Description),
         ],
         shape: ProjectImageShape.landscape,
       ),

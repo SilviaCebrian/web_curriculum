@@ -54,32 +54,38 @@ class AppLocalizationsEs extends AppLocalizations {
   String get contact => 'Contacto';
 
   @override
-  String get knowledgeText => 'Conocimientos en :';
+  String get knowledgeText => 'Conocimientos en:';
 
   @override
   String get knowledge_1 => '· Flutter';
 
   @override
-  String get knowledge_2 => '· Unity';
+  String get knowledge_2 => '· Inteligencia Artificial';
 
   @override
-  String get knowledge_3 => '· Solidity';
+  String get knowledge_3 => '· Android nativo (Kotlin)';
 
   @override
-  String get knowledge_4 => '· Realidad Aumentada';
+  String get knowledge_4 => '· E-learning (SCORM/LTI)';
 
   @override
-  String get knowledge_5 => '· Inteligencia Artificial';
+  String get knowledge_5 => '· Unity';
 
   @override
-  String get knowledge_6 => '· Bots';
+  String get knowledge_6 => '· Solidity';
 
   @override
-  String get homeTabTitle => 'Programadora Senior Full Stack';
+  String get knowledge_7 => '· Realidad Aumentada';
+
+  @override
+  String get knowledge_8 => '· Bots';
+
+  @override
+  String get homeTabTitle => 'Desarrolladora Senior Flutter';
 
   @override
   String get homeTabSubtitle =>
-      'Desarrollo de aplicaciones multiplataforma, Aplicaciones móviles,\n Webs, Smart contracts.';
+      'Apps móviles y web, de la idea a producción.\nIA, backend y e-learning.';
 
   @override
   String get yearsWorkingMultiText1 =>
@@ -87,38 +93,44 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get yearsWorkingMultiText2 =>
-      'Años\nTrabajando\nEn múltiples Tecnologías';
+      'Años\nTrabajando\nEn múltiples tecnologías';
 
   @override
-  String get experienceTitle => 'Gran experiencia';
+  String get experienceTitle => 'Experiencia';
 
   @override
   String get experienceSubtitle =>
-      'Desde que terminé mis estudios en 2018, he estado trabajando en diferentes entornos y proyectos.';
+      'Desde 2018 desarrollando apps, juegos y webs. Desde 2023, desarrolladora principal en Inmertech.';
+
+  @override
+  String get experienceEntry4Title => '· Inmertech  »  2023 - Actualidad';
+
+  @override
+  String get experienceEntry4Example1 => 'Portal, simuladores y módulo de IA';
+
+  @override
+  String get experienceEntry4Example2 => 'Integración con Moodle (SCORM/LTI)';
 
   @override
   String get experienceEntry1Title => '· En Unity  »  Desde 2018 - 2023';
 
   @override
-  String get experienceEntry1Example1 =>
-      'App para integrar jueguetes reales en minijuegos 2D/3D';
+  String get experienceEntry1Example1 => 'Juegos 2D/3D con juguetes reales';
 
   @override
   String get experienceEntry1Example2 =>
-      'Aplicaciones con Realidad Aumentada e Inteligencia Artificial';
-
-  @override
-  String get experienceEntry1Example3 => 'Proyectos para empresas';
+      'Apps con Realidad Aumentada e Inteligencia Artificial';
 
   @override
   String get experienceEntry2Title =>
       '· En Flutter  »  Desde 2020 - Actualidad';
 
   @override
-  String get experienceEntry2Example1 => 'Aplicaciones móviles';
+  String get experienceEntry2Example1 => 'Apps móviles y webs';
 
   @override
-  String get experienceEntry2Example2 => 'Páginas Web';
+  String get experienceEntry2Example2 =>
+      'Liflow: app propia para TDAH (en desarrollo)';
 
   @override
   String get experienceEntry3Title => '· En Solidity  »  Desde 2021 - 2022';
@@ -138,28 +150,28 @@ class AppLocalizationsEs extends AppLocalizations {
   String get otherKnowledge2Title => 'Lenguajes';
 
   @override
-  String get otherKnowledge2Description => 'C#, Dart, Solidity y Javascript.';
+  String get otherKnowledge2Description =>
+      'Dart, Kotlin, C#, Solidity y JavaScript.';
 
   @override
-  String get otherKnowledge3Title => 'Entornos';
+  String get otherKnowledge3Title => 'Android nativo';
 
   @override
   String get otherKnowledge3Description =>
-      'Unity, Android Studio y Visual Studio Code.';
+      'Kotlin, alarmas y servicios nativos.';
 
   @override
   String get otherKnowledge4Title => 'Bases de Datos';
 
   @override
-  String get otherKnowledge4Description =>
-      'MySQL, SQ Lite, Firebase Realtime Database & Cloud.';
+  String get otherKnowledge4Description => 'Firebase, Hive, SQLite y MySQL.';
 
   @override
-  String get otherKnowledge5Title => 'WEBs';
+  String get otherKnowledge5Title => 'Web';
 
   @override
   String get otherKnowledge5Description =>
-      'SEO, Wordpress, Hosting, Dominios y Cloudflare.';
+      'Cloudflare Workers, SEO, WordPress y hosting.';
 
   @override
   String get otherKnowledge6Title => 'Realidad Aumentada';
@@ -172,14 +184,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get otherKnowledge7Description =>
-      'Wit AI, Clarify, Google AI y Custom AIs.';
+      'OpenAI (asistentes y chat), Wit AI y Google AI.';
 
   @override
   String get otherKnowledge8Title => 'Blockchain';
 
   @override
-  String get otherKnowledge8Description =>
-      'Conocimientos básicos, Smart Contracts y Trading.';
+  String get otherKnowledge8Description => 'Smart Contracts y trading.';
 
   @override
   String get otherKnowledge9Title => 'Diseño';
@@ -199,7 +210,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get otherKnowledge11Title => 'Control de versiones';
 
   @override
-  String get otherKnowledge11Description => 'GitHub, GitLab, Sourcetree.';
+  String get otherKnowledge11Description => 'Git (GitHub, GitLab).';
 
   @override
   String get otherKnowledge12Title => 'UI & UX';
@@ -208,23 +219,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get otherKnowledge12Description => 'Diseños propios o de Figma.';
 
   @override
-  String get otherKnowledge13Title => 'Clean Arch & Patrones';
+  String get otherKnowledge13Title => 'Arquitectura';
 
   @override
-  String get otherKnowledge13Description => 'Diseño o Arquitectura MVC/MVVM.';
+  String get otherKnowledge13Description =>
+      'Clean Architecture, MVVM y Riverpod.';
 
   @override
-  String get otherKnowledge14Title => 'Sistemas de gestión';
+  String get otherKnowledge14Title => 'E-learning';
 
   @override
-  String get otherKnowledge14Description => 'Jira, Google Drive, Slack.';
+  String get otherKnowledge14Description => 'Moodle, SCORM y LTI.';
 
   @override
   String get otherKnowledge15Title => 'Firebase';
 
   @override
   String get otherKnowledge15Description =>
-      'Auth, Notificaciones, Almacenamiento, distribución.';
+      'Auth, notificaciones, almacenamiento, distribución.';
 
   @override
   String get tecnologiesText => '· Tecnologías:';
@@ -481,85 +493,155 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get flutterContent5Subtitle =>
-      'Plataforma web de serious games para formación corporativa, en la que soy la desarrolladora principal desde 2023 (más de 1.500 commits). Reúne el portal de gestión y los juegos, que se definen por JSON para crear nuevos sin tocar código.\n\n· Portal: usuarios por roles (admin, partner, facilitador, gestor), licencias con historial de transacciones, creación de partidas y demos, soporte e informes en PDF y Excel.\n· Simuladores tipo novela visual (igualdad, liderazgo, negociación, conversaciones difíciles, gestión de conflictos, agile, sesgos...) con personajes, vídeos, audio, eventos (emails, WhatsApp, noticias) y resultados por competencias.\n· Módulo de IA: juegos con personajes conversacionales y evaluación por fases con OpenAI, servidos a través de un Cloudflare Worker para no exponer claves.\n· CEO Challenge: simulador de gestión empresarial a cinco años con competidores, finanzas y ventas por segmentos; un motor contrastado contra el modelo Excel de negocio y la partida representada como una ciudad animada.\n· Integración con Moodle (SCORM/LTI), Cloud Functions para el progreso de las partidas, reglas de seguridad de Firestore, Sentry y tests automáticos.';
+      'Plataforma web de serious games para formación corporativa, en la que soy la desarrolladora principal desde 2023 (más de 1.500 commits). Reúne el portal de gestión y los juegos, que se definen por JSON para crear nuevos sin tocar código. Integrada con Moodle (SCORM/LTI), con Cloud Functions, reglas de seguridad de Firestore, Sentry y tests automáticos.';
 
   @override
   String get flutterContent5Tecnologies =>
-      'Firebase (Auth, Firestore, Storage, Hosting, Cloud Functions), GetX y Riverpod, OpenAI, Cloudflare Workers, SCORM/LTI, Sentry, Syncfusion y fl_chart, pdf, Excel.';
+      'Firebase, GetX, Riverpod, OpenAI, Cloudflare Workers, SCORM/LTI, Sentry.';
 
   @override
-  String get flutterContent5Image1Title => 'Sistema de login:';
+  String get flutterContent5Image1Title => 'Login:';
 
   @override
   String get flutterContent5Image1Description =>
-      'El usuario se crea en el portal por un usuario con permisos. Una vez creado, usa Firebase Auth para obtener el usuario y acceder a la plataforma.';
+      'Acceso con Firebase Auth; los usuarios los da de alta alguien con permisos.';
 
   @override
   String get flutterContent5Image2Title => 'Portal:';
 
   @override
   String get flutterContent5Image2Description =>
-      'Nos permite acceder a las distintas secciones de la plataforma según los permisos que tengamos. Por ejemplo, en \'Mis juegos\' podrás crear juegos nuevos (requiere licencia) y ver un listado de los que tienes, pudiendo acceder a su detalle.';
+      'Secciones según el rol: juegos, usuarios, licencias, demos y soporte.';
 
   @override
   String get flutterContent5Image3Title => 'Detalle del juego:';
 
   @override
   String get flutterContent5Image3Description =>
-      'En él se accede a la información del juego donde podemos ver, a modo de gestor/admin, las estadisticas y la información de cada juego.';
+      'Estadísticas e información de cada partida para el gestor.';
 
   @override
-  String get flutterContent5Image4Title => 'Creación de reporte:';
+  String get flutterContent5Image4Title => 'Informe:';
 
   @override
   String get flutterContent5Image4Description =>
-      'En el mismo detalle, podemos obtener las estádisticas y datos más importantes de este y exportalos como PDF.';
+      'Las estadísticas clave de la partida, exportables a PDF y Excel.';
 
   @override
-  String get flutterContent5Image5Title => 'El juego:';
+  String get flutterContent5Image5Title => 'Simuladores:';
 
   @override
   String get flutterContent5Image5Description =>
-      'La plataforma dispone de varios juegos estilo novela visual que permiten evaluar las aptitudes del usuario que lo juega. En ellos, se enfrentan a distintos escenarios con decisiones que deben de tomar.';
+      'Novelas visuales que evalúan aptitudes con decisiones en distintos escenarios.';
 
   @override
   String get flutterContent5Image6Title => 'Novela visual:';
 
   @override
   String get flutterContent5Image6Description =>
-      'En la vista, van apareciendo personajes que hablan y simulan una reunión o conversación de la trama.';
+      'Personajes que hablan y simulan reuniones o conversaciones.';
 
   @override
-  String get flutterContent5Image7Title => 'Puntuación:';
+  String get flutterContent5Image7Title => 'Decisiones:';
 
   @override
   String get flutterContent5Image7Description =>
-      'Las decisiones que toman se almacenan en la base de datos para luego poder obtener resultados y crear gráficos para evaluar a los jugadores.';
+      'Cada decisión se guarda y se puntúa para evaluar al jugador.';
 
   @override
   String get flutterContent5Image8Title => 'Eventos:';
 
   @override
   String get flutterContent5Image8Description =>
-      'Además de conversaciones, hay distintos eventos como el recibir un email, un WhatsApp, leer una noticia...';
+      'Emails, WhatsApp o noticias que llegan durante la partida.';
 
   @override
   String get flutterContent5Image9Title => 'Resultados:';
 
   @override
   String get flutterContent5Image9Description =>
-      'Una vez el usuario acaba el juego o el nivel, le muestran los resultados para cada valor a puntuar.';
+      'Al terminar, el jugador ve su puntuación en cada competencia.';
+
+  @override
+  String get flutterContent5Image10Title => 'Módulo de IA:';
+
+  @override
+  String get flutterContent5Image10Description =>
+      'Personajes conversacionales con OpenAI que evalúan al jugador en cada fase.';
+
+  @override
+  String get flutterContent5Image11Title => 'Evaluación con IA:';
+
+  @override
+  String get flutterContent5Image11Description =>
+      'Competencias valoradas por la IA, la conversación y preguntas para el debate.';
+
+  @override
+  String get flutterContent5Image12Title => 'CEO Challenge:';
+
+  @override
+  String get flutterContent5Image12Description =>
+      'Simulador de empresa a cinco años; cada edificio es un área de decisión.';
+
+  @override
+  String get flutterContent5Image13Title => 'Panel del gestor:';
+
+  @override
+  String get flutterContent5Image13Description =>
+      'Clasificación, beneficios y cuota de mercado de cada equipo frente a la competencia.';
 
   @override
   String get flutterContent6Title => '· Liflow 2025 - Actualidad';
 
   @override
   String get flutterContent6Subtitle =>
-      'Proyecto propio en desarrollo: app Android para organizar el día pensada con las necesidades del TDAH. El usuario programa tareas y rutinas, una alarma a pantalla completa le avisa y un avatar Live2D le acompaña con un pomodoro mientras las hace. Diseñada con arquitectura limpia por capas (dominio, aplicación, infraestructura y presentación) y tests.';
+      'Proyecto propio en desarrollo: app Android para organizar el día, pensada para personas con TDAH. Avisa con una alarma a pantalla completa y un avatar Live2D acompaña al usuario mientras hace cada tarea. Arquitectura limpia por capas y tests.';
 
   @override
   String get flutterContent6Tecnologies =>
-      'Riverpod (codegen), Hive, Kotlin (AlarmManager vía MethodChannel), Live2D en WebView, notificaciones locales, reconocimiento y síntesis de voz.';
+      'Riverpod, Hive, Kotlin (alarmas nativas), Live2D, reconocimiento de voz.';
+
+  @override
+  String get flutterContent6Image1Title => 'Ajustes:';
+
+  @override
+  String get flutterContent6Image1Description =>
+      'Rutinas, idioma, avatar y tipo de aviso: sonido, voz o silencio.';
+
+  @override
+  String get flutterContent6Image2Title => 'Pomodoro:';
+
+  @override
+  String get flutterContent6Image2Description =>
+      'Temporizador con los pasos de la tarea y la hora de fin.';
+
+  @override
+  String get flutterContent6Image3Title => 'Nueva tarea:';
+
+  @override
+  String get flutterContent6Image3Description =>
+      'Fecha, repetición, duración e icono; la alarma suena a su hora.';
+
+  @override
+  String get flutterContent6Image4Title => 'Tareas del día:';
+
+  @override
+  String get flutterContent6Image4Description =>
+      'La semana a mano y un avatar Live2D animado que acompaña.';
+
+  @override
+  String get flutterContent6Image5Title => 'Avatares:';
+
+  @override
+  String get flutterContent6Image5Description =>
+      'Modelos Live2D intercambiables, cargados en un WebView.';
+
+  @override
+  String get flutterContent6Image6Title => 'Crear por voz:';
+
+  @override
+  String get flutterContent6Image6Description =>
+      '«Comprar pan mañana a las 12» y la tarea queda creada.';
 
   @override
   String get unityName => 'UNITY';

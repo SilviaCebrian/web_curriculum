@@ -28,6 +28,30 @@ class CustomFullScreenWidget extends StatelessWidget {
   /// Descripción de la imagen para lectores de pantalla (opcional).
   final String? semanticLabel;
 
+  /// Miniatura decodificada al tamaño en que se pinta (no a resolución
+  /// completa): ahorra memoria y tiempo de decodificación. La pantalla
+  /// completa sí usa la imagen original para poder hacer zoom.
+  Widget _thumbnail(BuildContext context, double width, double? height) {
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    int? px(double? v) => v == null || !v.isFinite ? null : (v * dpr).ceil();
+    final w = px(width), h = px(height);
+    final ImageProvider asset = AssetImage(path);
+    return Image(
+      image: w == null && h == null
+          ? asset
+          : ResizeImage(
+              asset,
+              width: w,
+              height: h,
+              policy: ResizeImagePolicy.fit,
+            ),
+      semanticLabel: semanticLabel,
+      fit: BoxFit.scaleDown,
+      width: height == null ? null : width,
+      height: height,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -57,17 +81,10 @@ class CustomFullScreenWidget extends StatelessWidget {
       child: Semantics(
         button: true,
         child: isDesktop(context)
-            ? Image.asset(
-                path,
-                semanticLabel: semanticLabel,
-                fit: BoxFit.scaleDown,
-                width: size.width,
-                height: size.height,
-              )
-            : Image.asset(
-                path,
-                semanticLabel: semanticLabel,
-                fit: BoxFit.scaleDown,
+            ? _thumbnail(context, size.width, size.height)
+            : LayoutBuilder(
+                builder: (context, constraints) =>
+                    _thumbnail(context, constraints.maxWidth, null),
               ),
       ),
     );
@@ -88,6 +105,7 @@ class FullScreenPageCustom extends StatelessWidget {
   final Widget child;
   final Color backgroundColor;
   final bool backgroundIsTransparent;
+
   /// Sin uso desde que se quitó el gesto de arrastrar para cerrar; se mantiene
   /// por compatibilidad con quien lo pase.
   final DisposeLevel? disposeLevel;

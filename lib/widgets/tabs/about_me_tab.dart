@@ -53,6 +53,7 @@ class _AboutMeTabState extends State<AboutMeTab> {
                                 _AboutContentRight(),
                               ],
                             ),
+                            const SizedBox(height: 60),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [_MoreThingsWidget(isScreenWide)],
@@ -223,7 +224,7 @@ class _AboutContentRight extends StatelessWidget {
       builder: (context, constraints) => SizedBox(
         // 500 en escritorio; en móvil no pasa del ancho disponible.
         width: _fitWidth(500, constraints),
-        height: 620,
+        // Alto según contenido: con altura fija las entradas se cortaban.
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -253,8 +254,8 @@ class _AboutContentRight extends StatelessWidget {
                 ),
               ],
             ),
-            Expanded(
-              flex: 1,
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
               child: AnimatedCustomList(
                 fromTop: true,
                 items: [
@@ -296,7 +297,7 @@ class _AboutContentRight extends StatelessWidget {
                 ),
                 initialDelay: 500,
                 direction: Axis.vertical,
-                height: 470,
+                height: 0, // 0 = alto del contenido
               ),
             ),
           ],
@@ -369,6 +370,7 @@ class _CurriculumEntryWidget extends StatelessWidget {
 class _MoreThingsWidget extends StatelessWidget {
   final bool _isScreenWide;
   final double _knowledgeWidgetHeight = 260;
+  static const double _cardRowHeight = 200;
 
   const _MoreThingsWidget(this._isScreenWide);
 
@@ -415,7 +417,7 @@ class _MoreThingsWidget extends StatelessWidget {
           padding: EdgeInsets.zero,
           initialDelay: 1700,
           direction: _isScreenWide ? Axis.horizontal : Axis.vertical,
-          height: _isScreenWide ? 150 : _knowledgeWidgetHeight * 5,
+          height: _isScreenWide ? _cardRowHeight : _knowledgeWidgetHeight * 5,
         ),
         Padding(
           padding: const EdgeInsets.only(top: 25.0),
@@ -462,7 +464,7 @@ class _MoreThingsWidget extends StatelessWidget {
             padding: _isScreenWide ? EdgeInsets.zero : EdgeInsets.zero,
             initialDelay: 1600,
             direction: _isScreenWide ? Axis.horizontal : Axis.vertical,
-            height: _isScreenWide ? 160 : _knowledgeWidgetHeight * 5,
+            height: _isScreenWide ? _cardRowHeight : _knowledgeWidgetHeight * 5,
           ),
         ),
         Padding(
@@ -506,7 +508,7 @@ class _MoreThingsWidget extends StatelessWidget {
             padding: _isScreenWide ? EdgeInsets.zero : EdgeInsets.zero,
             initialDelay: 1600,
             direction: _isScreenWide ? Axis.horizontal : Axis.vertical,
-            height: _isScreenWide ? 160 : _knowledgeWidgetHeight * 5,
+            height: _isScreenWide ? _cardRowHeight : _knowledgeWidgetHeight * 5,
           ),
         ),
       ],
@@ -536,10 +538,10 @@ class _KnowledgeItemWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 50),
       margin: EdgeInsets.zero,
       child: SizedBox(
-        width: 150,
-        height: 160,
+        width: 170,
+        height: 190,
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
@@ -551,10 +553,15 @@ class _KnowledgeItemWidget extends StatelessWidget {
                 height: 50,
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.only(top: 8.0),
+            // Hueco fijo de 2 líneas para el título: las descripciones
+            // quedan alineadas aunque el título ocupe una o dos.
+            Container(
+              height: 48,
+              margin: const EdgeInsets.only(top: 8, bottom: 6),
+              alignment: Alignment.center,
               child: Text(
                 text1,
+                maxLines: 2,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Theme.of(context).primaryColor,
